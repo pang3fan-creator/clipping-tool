@@ -24,6 +24,9 @@ pnpm e2e                    # Run e2e tests (tests/**/*.e2e.ts)
 pnpm e2e:headed             # Run e2e tests with a visible browser
 pnpm e2e:report             # Open the last e2e run's HTML report
 pnpm e2e:doctor             # Check that e2e run can start here
+pnpm review                 # Open Code Review of the working tree
+pnpm review:preview         # List the files a review would cover, no LLM
+pnpm review:scan            # Review whole files instead of a diff
 pnpm check                  # Local lint, locale parity, unit tests, build, types, and E2E
 
 pnpm lint                   # Biome lint + format check (read-only)
@@ -200,6 +203,26 @@ the outcome more directly than rendered UI.
 The test-only helper route `src/routes/api/e2e/users.ts` stays disabled unless
 Vite runs locally in dev with `--mode e2e` and the request carries the matching
 `x-e2e-secret` header. Keep E2E test accounts scoped to `e2e-*@example.test`.
+
+## Code Review
+
+Code review uses [Open Code Review](https://github.com/alibaba/open-code-review)
+(`ocr`, a project dev dependency). It keeps local state in `.ocr/` (git
+ignored), so run it through the scripts above rather than the bare `ocr` binary.
+
+No LLM provider is configured for OCR yet, so `pnpm review` and
+`pnpm review:scan` fail until one is set up:
+
+```bash
+OCR_HOME=$PWD/.ocr pnpm exec ocr config provider
+```
+
+Until a provider is configured, review in delegation mode: `pnpm review:preview`
+lists the files and rules OCR selects, and the agent performs the review
+following `.agents/skills/open-code-review-delegate/SKILL.md`.
+
+Project-specific review rules go in `.opencodereview/rule.json` at the repo
+root, which OCR resolves before falling back to the built-in ruleset.
 
 ## Commit Messages
 
