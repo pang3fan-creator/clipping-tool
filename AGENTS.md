@@ -139,6 +139,31 @@ Enforced by Biome (`biome.json`):
 ### Cloudflare Workers Constraint
 Avoid Node.js-specific APIs — this runs on Cloudflare Workers runtime, not Node.js.
 
+## Design System
+
+`DESIGN.md` at the repo root is the source of truth for the visual design. Read
+it before building or restyling any UI, and express its tokens through Tailwind
+theme values rather than one-off classes.
+
+It is a third-party analysis of Loom's design language (white canvas, one
+cobalt blue `#1868db`, oversized pill controls, pastel feature cards, generous
+line-heights) used as a constraint, not a copy. Do not reproduce Loom's marks,
+copy, or layouts closely enough to read as Loom.
+
+**Fonts:** the analysis names Charlie Display and Charlie Text, which are not
+licensable. Use the substitutes the file itself recommends — **Plus Jakarta
+Sans** for display and **Inter** for body.
+
+`sections` in DESIGN.md cover colors, typography, rounded, spacing, and
+components; read the sections you touch rather than skimming the front matter.
+
+Google Stitch skills are installed under `.agents/skills/` (`design-md`,
+`extract-design-md`, `taste-design`, `enhance-prompt`, `react-components`,
+`shadcn-ui`). They can author and maintain DESIGN.md, but the Stitch-backed
+skills need the Stitch MCP server plus an API key from
+stitch.withgoogle.com, which is not configured yet. `enhance-prompt` and
+`shadcn-ui` work without it.
+
 ## Unit Testing
 
 Vitest runs `tests/unit/**/*.test.ts` in a Node environment (`vitest.config.ts`,
