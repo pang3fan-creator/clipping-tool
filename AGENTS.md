@@ -20,16 +20,11 @@ pnpm run deploy             # Build + deploy to Cloudflare Workers
 
 pnpm test                   # Vitest unit tests (tests/unit/**/*.test.ts)
 pnpm test:watch             # Vitest in watch mode
-pnpm e2e                    # Run local Playwright E2E tests (tests/e2e/specs)
-pnpm e2e:ui                 # Run Playwright E2E in UI mode
-pnpm e2e:install            # Install Playwright browser binaries
-pnpm e2e:production         # Local production Worker preview smoke tests
-pnpm e2e:stripe             # Stripe Test Mode suite (see tests/e2e/stripe/README.md)
-pnpm e2e:creem              # Creem sandbox suite (see tests/e2e/creem/README.md)
-pnpm e2e:waffo              # Waffo sandbox suite (see tests/e2e/waffo/README.md)
-pnpm e2e:payment-cleanup    # Cancel leftover payment sandbox E2E subscriptions
+pnpm e2e                    # Run e2e tests (tests/**/*.e2e.ts)
+pnpm e2e:headed             # Run e2e tests with a visible browser
+pnpm e2e:report             # Open the last e2e run's HTML report
+pnpm e2e:doctor             # Check that e2e run can start here
 pnpm check                  # Local lint, locale parity, unit tests, build, types, and E2E
-pnpm check:production       # Separate local production Worker preview smoke
 
 pnpm lint                   # Biome lint + format check (read-only)
 pnpm typecheck              # Compile locales and content collections, then tsc
@@ -100,9 +95,9 @@ Incoming request → Cloudflare Worker (`src/server.ts`) → TanStack Start hand
 | `src/hooks/` | React hooks (auth, payment, files, etc.) |
 | `project.inlang/` | Paraglide settings and source messages (`messages/en.json`, `messages/zh.json`) |
 | `content/` | Markdown content (blog, pages, changelog) for Content Collections |
-| `scripts/` | Tooling scripts (admin promotion, D1 sync, locale checks, payment E2E runners) |
+| `scripts/` | Tooling scripts (admin promotion, D1 sync, locale checks) |
 | `tests/unit/` | Vitest unit tests |
-| `tests/e2e/` | Playwright E2E specs, fixtures, and `TEST-CATALOG.md` |
+| `tests/` | `*.e2e.ts` end-to-end tests run by e2e, and `tests/unit/` for Vitest |
 | `docs/` | Module docs: ai, auth, cache, db, design, env, locale, mail, newsletter, notification, payment, storage |
 
 ### Database
@@ -148,8 +143,7 @@ Vitest runs `tests/unit/**/*.test.ts` in a Node environment (`vitest.config.ts`,
 behavior (auth token handling, trusted origins, payment providers, webhook
 routes, return-URL normalization). `pnpm test` generates locale modules before
 running Vitest; `pnpm check` includes lint, locale key parity, unit tests,
-build, type checking, and local E2E. Production-mode preview smoke tests run
-separately with `pnpm check:production`.
+build, type checking, and local E2E.
 
 `pnpm knip` reports unused files, exports and dependencies. It is deliberately
 kept out of CI and `pnpm check`: a template carries scaffolding and public
@@ -158,18 +152,27 @@ it and must not block a deploy.
 
 ## E2E Testing
 
-Playwright E2E is configured under `tests/e2e/`. E2E is local-first: use it for feature completion, release checks, and large refactors; keep CI focused on fast checks unless a dedicated E2E environment is provisioned.
+End-to-end tests use [e2e](https://github.com/e2e-inc/e2e) (`tests/**/*.e2e.ts`),
+configured in `e2e.config.ts`. Read `.agents/skills/e2e/SKILL.md` before writing
+or running one.
+
+The project configures `gateway: none`, so the suite is deterministic: tests use
+locator assertions and no model calls. `agent.act` steps need a model gateway;
+without one they fail, so prefer explicit locators.
 
 ### E2E Workflow
 
 Follow `Spec → Code → Verify → Test → Green` when a user flow, route,
 interaction, or behavioral contract changes:
 
-1. **Spec**: update `tests/e2e/TEST-CATALOG.md` with the acceptance journey.
+1. **Spec**: write the acceptance journey down before coding.
 2. **Code**: implement the feature.
 3. **Verify**: run the app and walk the real UI in a browser.
-4. **Test**: add/update the relevant Playwright spec in `tests/e2e/specs/`.
-5. **Green**: run the related spec locally; run full `pnpm e2e` before releases or large refactors.
+4. **Test**: add/update the matching spec under `tests/`.
+5. **Green**: run `pnpm e2e` before releases or large refactors.
+
+The runner expects the app at `APP_URL` (default `http://localhost:3000`), so
+start `pnpm dev` in another shell first.
 
 ### E2E Test Intent And Maintenance
 
@@ -179,24 +182,24 @@ persisted data, permission boundaries, and the availability of controls required
 to complete a journey. Prefer API or database-backed state when it establishes
 the outcome more directly than rendered UI.
 
-- Presentation-only changes must not require E2E catalog or spec changes. Do
-  **not** assert exact wording, translations, headings, toast copy, element
-  placement or order, spacing, dimensions, colors, typography, icons, images,
-  CSS classes, or other visual styling in functional E2E tests.
+- Presentation-only changes must not require spec changes. Do **not** assert
+  exact wording, translations, headings, toast copy, element placement or order,
+  spacing, dimensions, colors, typography, icons, images, CSS classes, or other
+  visual styling in functional E2E tests.
 - Use stable locators: `data-testid` for app-owned interaction targets, then
   durable attributes such as form/input names, IDs, hrefs, and ARIA state.
   Locators identify controls; they are not assertions about how those controls
   are presented. Use visible text only when the text itself is a functional
   result, such as a user-provided value or generated file name.
-- Update the catalog/spec only when the journey, state transition, route,
-  permission rule, integration contract, or required interaction target
-  changes. Handle accessibility requirements in dedicated tests when explicitly
-  in scope. Add visual-regression tests only when the user explicitly requests
-  them; do not mix either concern into functional E2E flows.
+- Update a spec only when the journey, state transition, route, permission rule,
+  integration contract, or required interaction target changes. Handle
+  accessibility requirements in dedicated tests when explicitly in scope. Add
+  visual-regression tests only when the user explicitly requests them; do not
+  mix either concern into functional E2E flows.
 
-The test-only helper route `src/routes/api/e2e/users.ts` is disabled unless Vite runs locally in dev with `--mode e2e` (`import.meta.env.DEV === true` and `import.meta.env.MODE === 'e2e'`) and the request sends the matching `x-e2e-secret` header (hardcoded in the route and `tests/e2e/fixtures/test-data.ts`). Keep E2E test accounts scoped to `e2e-*@example.test`.
-
-`pnpm e2e` starts its own server via `playwright.config.ts`: it resets `.cloudflare/e2e-state`, applies D1 migrations there, and runs `vite dev --mode e2e`. Payment sandbox suites (`e2e:stripe`, `e2e:creem`, `e2e:waffo`) use their own Playwright configs and runner scripts; see the READMEs under `tests/e2e/<provider>/`.
+The test-only helper route `src/routes/api/e2e/users.ts` stays disabled unless
+Vite runs locally in dev with `--mode e2e` and the request carries the matching
+`x-e2e-secret` header. Keep E2E test accounts scoped to `e2e-*@example.test`.
 
 ## Commit Messages
 
@@ -210,3 +213,4 @@ the affected module or concern. Use one of these commit types:
 Examples: `fix(payment): handle duplicate webhooks`,
 `chore(ui): update component tooling`, and
 `feat(email): add delivery status tracking`.
+
