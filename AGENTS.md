@@ -157,6 +157,20 @@ Sans** for display and **Inter** for body.
 `sections` in DESIGN.md cover colors, typography, rounded, spacing, and
 components; read the sections you touch rather than skimming the front matter.
 
+**Prefer the components that already exist.** `src/components/ui/` ships 54
+shadcn components (buttons, dialogs, tables, sidebar, command palette, calendar,
+and so on) — more than this site needs. Use them instead of hand-rolling
+equivalents, and restyle through each component's `cva` variants plus the
+Tailwind tokens above. Do not start a parallel component system or a second set
+of base styles.
+
+DESIGN.md's `components` section names Loom's own components (`nav-bar`,
+`button-primary`, `video-card`, `feature-pastel-card`). Map each onto the
+closest shadcn primitive rather than creating components under those names.
+
+Dark mode has no spec in DESIGN.md. Keep the first version light-only unless
+asked otherwise.
+
 Google Stitch skills are installed under `.agents/skills/` (`design-md`,
 `extract-design-md`, `taste-design`, `enhance-prompt`, `react-components`,
 `shadcn-ui`). They can author and maintain DESIGN.md, but the Stitch-backed
