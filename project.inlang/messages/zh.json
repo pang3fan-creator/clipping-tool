@@ -805,9 +805,15 @@
   "tool_stage_transcribe": "正在转录…",
   "tool_error_audio": "这个文件没有音轨，转不了。",
   "tool_error_generic": "这个文件没处理成功，换一个试试。",
-  "tool_stage_render": "正在渲染切片…",
-  "tool_picked": "从你的视频里挑出了 {count} 个片段",
-  "tool_render": "渲染",
   "tool_download": "下载这个切片",
-  "tool_error_render": "渲染失败了，换一段试试。"
+  "tool_error_render": "渲染失败了，换一段试试。",
+  "editor_preview_hint": "9:16 预览 —— 导出的就是这个",
+  "editor_pick_hint": "挑出了 {count} 个片段。不想要的取消勾选，拖动滑块改起止点。",
+  "editor_include_clip": "包含这个片段",
+  "editor_trim_label": "调整起止点",
+  "editor_render_button": "渲染选中的 {count} 个切片",
+  "results_title": "{count} 个切片可以下载了",
+  "render_progress": "正在渲染第 {index} / {total} 个…",
+  "results_start_over": "换一个视频",
+  "results_back_to_clips": "回到片段列表"
 }

@@ -805,9 +805,15 @@
   "tool_stage_transcribe": "Transcribing…",
   "tool_error_audio": "That file has no audio track, so there's nothing to transcribe.",
   "tool_error_generic": "That file didn't work. Try another one.",
-  "tool_stage_render": "Rendering the clip…",
-  "tool_picked": "Picked {count} clips from your video",
-  "tool_render": "Render",
   "tool_download": "Download the clip",
-  "tool_error_render": "Rendering failed. Try another clip."
+  "tool_error_render": "Rendering failed. Try another clip.",
+  "editor_preview_hint": "9:16 preview — this is what you'll export",
+  "editor_pick_hint": "{count} clips picked. Untick what you don't want, or drag the handles to change start and end.",
+  "editor_include_clip": "Include this clip",
+  "editor_trim_label": "Trim",
+  "editor_render_button": "Render selected clips ({count})",
+  "results_title": "{count} clips ready to download",
+  "render_progress": "Rendering clip {index} of {total}…",
+  "results_start_over": "Start over with another video",
+  "results_back_to_clips": "Back to the clip list"
 }

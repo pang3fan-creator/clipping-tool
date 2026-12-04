@@ -11,7 +11,7 @@ export function HomePage() {
         {m.home_hero_lead()}
       </p>
 
-      <div className="mt-12 flex w-full justify-center md:mt-14">
+      <div className="mt-12 flex w-full max-w-4xl justify-center md:mt-14">
         <Clipper />
       </div>
 

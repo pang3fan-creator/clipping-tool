@@ -1,12 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { IconCircleCheck, IconDownload, IconUpload } from '@tabler/icons-react';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { IconUpload } from '@tabler/icons-react';
+import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { Editor } from '@/components/tool/editor';
+import { Results, type RenderedClip } from '@/components/tool/results';
 import { extractMono16k, NoAudioTrackError } from '@/lib/media/audio';
 import { renderClip } from '@/lib/media/render';
 import { pickAsrModel } from '@/lib/asr/models';
 import { transcribe } from '@/lib/asr/transcribe';
-import { buildSegments, type ClipSegment } from '@/lib/clips/segments';
+import {
+  buildSegments,
+  cuesForRange,
+  type ClipSegment,
+} from '@/lib/clips/segments';
+import type { TranscriptChunk } from '@/lib/asr/transcribe';
 import { cn } from '@/lib/utils';
 import { m } from '@/locale/paraglide/messages';
 
@@ -20,9 +27,9 @@ type Stage = 'audio' | 'model' | 'transcribe';
 type Status =
   | { kind: 'idle' }
   | { kind: 'busy'; stage: Stage; percent: number }
-  | { kind: 'picked'; segments: ClipSegment[] }
-  | { kind: 'rendering'; segment: ClipSegment; percent: number }
-  | { kind: 'rendered'; segment: ClipSegment; url: string }
+  | { kind: 'editor' }
+  | { kind: 'rendering'; index: number; total: number; percent: number }
+  | { kind: 'done' };
 
 type ErrorReason = 'audio' | 'generic' | 'render' | 'too_long';
 
@@ -59,19 +66,26 @@ function readDuration(file: File): Promise<number> {
 }
 
 /**
- * 首页工具本体：选文件 → 抽音轨 → 转录 → 挑片段 → 渲染竖屏。
+ * 首页工具本体：选文件 → 抽音轨 → 转录 → 挑片段调起止点 → 批量渲染导出。
  * 全部在浏览器里跑，所以能力探测必须等挂载后再做。
  */
 export function Clipper() {
   const [gpu, setGpu] = useState<GpuState>('checking');
-  const [fileName, setFileName] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [error, setError] = useState<ErrorReason | null>(null);
   const [dragging, setDragging] = useState(false);
+
+  const [fileName, setFileName] = useState<string | null>(null);
+  const [duration, setDuration] = useState(0);
+  const [segments, setSegments] = useState<ClipSegment[]>([]);
+  const [chunks, setChunks] = useState<TranscriptChunk[]>([]);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [rendered, setRendered] = useState<RenderedClip[]>([]);
+
   const inputRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<File | null>(null);
-  const segmentsRef = useRef<ClipSegment[]>([]);
-  const busy = status.kind === 'busy' || status.kind === 'rendering';
+  const renderedRef = useRef<RenderedClip[]>([]);
+
 
   useEffect(() => {
     let alive = true;
@@ -83,16 +97,16 @@ export function Clipper() {
     };
   }, []);
 
-  useEffect(() => {
-    return () => {
-      if (status.kind === 'rendered') URL.revokeObjectURL(status.url);
-    };
-  }, [status]);
+  const releaseRendered = useCallback(() => {
+    for (const clip of renderedRef.current) URL.revokeObjectURL(clip.url);
+    renderedRef.current = [];
+    setRendered([]);
+  }, []);
 
-  const analyze = useCallback(async (file: File, duration: number) => {
+  useEffect(() => () => releaseRendered(), [releaseRendered]);
+
+  const analyze = useCallback(async (file: File) => {
     setError(null);
-    setFileName(file.name);
-    fileRef.current = file;
     setStatus({ kind: 'busy', stage: 'audio', percent: 0 });
 
     try {
@@ -117,62 +131,120 @@ export function Clipper() {
         },
       });
 
-      const segments = buildSegments(transcript.chunks);
-      if (segments.length === 0) {
+      const next = buildSegments(transcript.chunks);
+      if (next.length === 0) {
         setStatus({ kind: 'idle' });
         setError('generic');
         return;
       }
-      segmentsRef.current = segments;
-      setStatus({ kind: 'picked', segments });
+      setChunks(transcript.chunks);
+      setSegments(next);
+      setSelected(new Set(next.map((segment) => segment.id)));
+      setStatus({ kind: 'editor' });
     } catch (err) {
       setStatus({ kind: 'idle' });
       setError(err instanceof NoAudioTrackError ? 'audio' : 'generic');
     }
-  }, []);
+  }, [duration]);
 
   const accept = useCallback(
     async (file: File) => {
-      let duration: number;
+      let seconds: number;
       try {
-        duration = await readDuration(file);
+        seconds = await readDuration(file);
       } catch {
         setError('generic');
         return;
       }
-      if (duration > MAX_MINUTES * 60) {
+      if (seconds > MAX_MINUTES * 60) {
         setError('too_long');
         return;
       }
-      void analyze(file, duration);
+      fileRef.current = file;
+      setFileName(file.name);
+      setDuration(seconds);
+      void analyze(file);
     },
     [analyze],
   );
 
-  const render = useCallback(async (segment: ClipSegment) => {
+  const toggle = useCallback((id: string) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+
+  const trim = useCallback((id: string, start: number, end: number) => {
+    setSegments((prev) =>
+      prev.map((segment) =>
+        segment.id === id ? { ...segment, start, end } : segment,
+      ),
+    );
+  }, []);
+
+  const renderAll = useCallback(async () => {
     const file = fileRef.current;
     if (!file) return;
+    const picks = segments.filter((segment) => selected.has(segment.id));
+    if (picks.length === 0) return;
+
+    releaseRendered();
     setError(null);
-    setStatus({ kind: 'rendering', segment, percent: 0 });
+    setStatus({ kind: 'rendering', index: 1, total: picks.length, percent: 0 });
+
+    const done: RenderedClip[] = [];
     try {
-      const blob = await renderClip({
-        file,
-        start: segment.start,
-        end: segment.end,
-        cues: segment.cues,
-        onProgress: (percent) =>
-          setStatus({ kind: 'rendering', segment, percent }),
-      });
-      setStatus({
-        kind: 'rendered',
-        segment,
-        url: URL.createObjectURL(blob),
-      });
+      for (const [position, segment] of picks.entries()) {
+        setStatus({
+          kind: 'rendering',
+          index: position + 1,
+          total: picks.length,
+          percent: 0,
+        });
+        const blob = await renderClip({
+          file,
+          start: segment.start,
+          end: segment.end,
+          cues: cuesForRange(chunks, segment.start, segment.end),
+          onProgress: (percent) =>
+            setStatus({
+              kind: 'rendering',
+              index: position + 1,
+              total: picks.length,
+              percent,
+            }),
+        });
+        done.push({
+          id: segment.id,
+          url: URL.createObjectURL(blob),
+          start: segment.start,
+          end: segment.end,
+          index: position + 1,
+        });
+      }
+      renderedRef.current = done;
+      setRendered(done);
+      setStatus({ kind: 'done' });
     } catch {
-      setStatus({ kind: 'picked', segments: segmentsRef.current });
+      for (const clip of done) URL.revokeObjectURL(clip.url);
+      setStatus({ kind: 'editor' });
       setError('render');
     }
-  }, []);
+  }, [segments, chunks, selected, releaseRendered]);
+
+  const startOver = useCallback(() => {
+    releaseRendered();
+    setSegments([]);
+    setSelected(new Set());
+    setFileName(null);
+    setDuration(0);
+    setError(null);
+    fileRef.current = null;
+    setStatus({ kind: 'idle' });
+  }, [releaseRendered]);
 
   if (gpu === 'missing') {
     return (
@@ -186,7 +258,7 @@ export function Clipper() {
   }
 
   return (
-    <div className="w-full max-w-xl text-left">
+    <div className="w-full text-left">
       <input
         ref={inputRef}
         type="file"
@@ -203,7 +275,7 @@ export function Clipper() {
       />
 
       {status.kind === 'idle' ? (
-        <>
+        <div className="mx-auto w-full max-w-xl">
           <DropZone
             dragging={dragging}
             onDragChange={setDragging}
@@ -219,17 +291,20 @@ export function Clipper() {
               {m.upload_browse()}
             </Button>
           </div>
-        </>
+        </div>
       ) : null}
 
-      {busy ? (
-        <div className="rounded-3xl border border-hairline bg-mist/60 p-6">
+      {status.kind === 'busy' || status.kind === 'rendering' ? (
+        <div className="mx-auto w-full max-w-xl rounded-3xl border border-hairline bg-mist/60 p-6">
           <span className="block truncate text-sm font-semibold">
             {fileName}
           </span>
           <p className="mt-3 text-sm text-muted-foreground">
             {status.kind === 'rendering'
-              ? m.tool_stage_render()
+              ? m.render_progress({
+                  index: status.index,
+                  total: status.total,
+                })
               : status.stage === 'audio'
                 ? m.tool_stage_audio()
                 : status.stage === 'model'
@@ -240,63 +315,27 @@ export function Clipper() {
         </div>
       ) : null}
 
-      {status.kind === 'picked' ? (
-        <div className="rounded-3xl border border-hairline bg-mist/60 p-6">
-          <div className="flex items-center justify-between gap-4">
-            <span className="truncate text-sm font-semibold">{fileName}</span>
-            <IconCircleCheck className="size-5 shrink-0 text-primary" />
-          </div>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {m.tool_picked({ count: status.segments.length })}
-          </p>
-          <ul className="mt-4 space-y-3">
-            {status.segments.map((segment) => (
-              <li
-                key={segment.id}
-                className="rounded-2xl bg-background p-4"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {formatTime(segment.start)} – {formatTime(segment.end)}
-                  </span>
-                  <Button
-                    size="sm"
-                    data-testid="render-clip"
-                    onClick={() => void render(segment)}
-                  >
-                    {m.tool_render()}
-                  </Button>
-                </div>
-                <p className="mt-2 line-clamp-2 text-sm">{segment.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {status.kind === 'editor' && fileRef.current ? (
+        <Editor
+          file={fileRef.current}
+          duration={duration}
+          segments={segments}
+          selected={selected}
+          onToggle={toggle}
+          onTrim={trim}
+          onRender={() => void renderAll()}
+        />
       ) : null}
 
-      {status.kind === 'rendered' ? (
-        <div className="rounded-3xl border border-hairline bg-mist/60 p-6">
-          <div className="flex items-center justify-between gap-4">
-            <span className="font-mono text-xs text-muted-foreground">
-              {formatTime(status.segment.start)} – {formatTime(status.segment.end)}
-            </span>
-            <IconCircleCheck className="size-5 shrink-0 text-primary" />
-          </div>
-          <video
-            src={status.url}
-            controls
-            className="mt-4 w-full rounded-2xl bg-black"
-          />
-          <a
-            href={status.url}
-            download="clip.mp4"
-            data-testid="download-clip"
-            className={buttonVariants({ size: 'xl', className: 'mt-4 w-full' })}
-          >
-            <IconDownload className="size-4" />
-            {m.tool_download()}
-          </a>
-        </div>
+      {status.kind === 'done' ? (
+        <Results
+          clips={rendered}
+          onBackToClips={() => {
+            releaseRendered();
+            setStatus({ kind: 'editor' });
+          }}
+          onStartOver={startOver}
+        />
       ) : null}
 
       {error ? (
@@ -356,11 +395,4 @@ function DropZone({
       </span>
     </button>
   );
-}
-
-function formatTime(seconds: number): string {
-  const total = Math.max(0, Math.round(seconds));
-  const mins = Math.floor(total / 60);
-  const secs = total % 60;
-  return `${mins}:${String(secs).padStart(2, '0')}`;
 }
