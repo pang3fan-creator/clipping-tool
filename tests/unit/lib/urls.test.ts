@@ -50,7 +50,7 @@ describe('base and canonical URLs', () => {
   });
 
   test('localizes a canonical path for the current locale', () => {
-    mocks.locale.current = 'zh';
+    mocks.locale.current = 'zh' as never;
 
     expect(getCanonicalUrl('/about')).toBe('https://example.test/zh/about');
   });
@@ -59,7 +59,7 @@ describe('base and canonical URLs', () => {
     expect(getCanonicalUrlForLocale('/about', 'en')).toBe(
       'https://example.test/about'
     );
-    expect(getCanonicalUrlForLocale('/about', 'zh')).toBe(
+    expect(getCanonicalUrlForLocale('/about', 'zh' as never)).toBe(
       'https://example.test/zh/about'
     );
   });
@@ -75,7 +75,7 @@ describe('base and canonical URLs', () => {
   });
 
   test('localizes the root path without doubling the slash', () => {
-    mocks.locale.current = 'zh';
+    mocks.locale.current = 'zh' as never;
 
     expect(getCanonicalUrl('/')).toBe('https://example.test/zh');
   });
@@ -84,7 +84,7 @@ describe('base and canonical URLs', () => {
 describe('getPathWithLocale', () => {
   test('strips an existing locale before applying the target one', () => {
     expect(getPathWithLocale('/zh/dashboard', 'en')).toBe('/dashboard');
-    expect(getPathWithLocale('/dashboard', 'zh')).toBe('/zh/dashboard');
+    expect(getPathWithLocale('/dashboard', 'zh' as never)).toBe('/zh/dashboard');
   });
 
   test('handles the localized root', () => {

@@ -25,6 +25,7 @@ import {
   localeConfig,
   locales,
 } from '@/lib/locale';
+import type { Locale } from '@/lib/locale';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
 /**
@@ -42,8 +43,8 @@ export const Route = createRootRouteWithContext<{
     // OG locale format uses underscore (e.g. en_US, zh_CN), unlike BCP 47 used
     // for <html lang> / hreflang which uses hyphens.
     const ogLocale = localeConfig[currentLocale].hreflang.replace('-', '_');
-    const alternateOgLocales = locales
-      .filter((l) => l !== currentLocale)
+    const alternateOgLocales = (locales as readonly Locale[])
+      .filter((l): l is Locale => String(l) !== String(currentLocale))
       .map((l) => localeConfig[l].hreflang.replace('-', '_'));
     return {
       meta: [

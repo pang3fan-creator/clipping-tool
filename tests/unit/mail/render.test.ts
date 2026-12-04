@@ -49,7 +49,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 // Use the installed React Email components, React DOM renderer and generated
 // Paraglide messages. Email intentionally stays English in either app locale.
-for (const locale of ['en', 'zh'] as const) {
+for (const locale of ['en'] as const) {
   describe(`real email rendering with app locale ${locale}`, () => {
     it.each(templates)('renders $template safely', async (fixture) => {
       const fetcher = vi

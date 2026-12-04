@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { PageShell, Section } from '@/components/marketing/page-shell';
+import { FaqList, faqItems } from '@/components/marketing/faq';
 import { seo } from '@/lib/seo';
 import { m } from '@/locale/paraglide/messages';
 
@@ -35,12 +36,62 @@ function Page() {
       <Section title={m.page_how_s4_h()}>
         <p>{m.page_how_s4_p()}</p>
       </Section>
+      <Section title={m.how_pipeline_h()}>
+        <p>{m.how_pipeline_p()}</p>
+        <p>{m.how_pipeline_p2()}</p>
+        <p>{m.how_pipeline_p3()}</p>
+      </Section>
+
+      <Section title={m.how_browser_h()}>
+        <p>{m.how_browser_p()}</p>
+        <p>{m.how_browser_p2()}</p>
+      </Section>
+
+      <Section title={m.how_first_h()}>
+        <p>{m.how_first_p()}</p>
+        <p>{m.how_first_p2()}</p>
+      </Section>
+
+      <Section title={m.how_gpu_h()}>
+        <p>{m.how_gpu_p()}</p>
+        <p>{m.how_gpu_p2()}</p>
+      </Section>
+
+      <Section title={m.how_render_h()}>
+        <p>{m.how_render_p()}</p>
+        <p>{m.how_render_p2()}</p>
+      </Section>
+
+      <Section title={m.how_session_h()}>
+        <p>{m.how_session_p()}</p>
+        <p>{m.how_session_p2()}</p>
+        <p>{m.how_session_p3()}</p>
+      </Section>
+
       <Section title={m.page_how_privacy_h()}>
         <p>{m.page_how_privacy_p()}</p>
       </Section>
       <Section title={m.page_how_req_h()}>
         <p>{m.page_how_req_p()}</p>
       </Section>
+
+      <section>
+        <h2 className="text-2xl font-bold tracking-tight">{m.how_faq_h()}</h2>
+        <div className="mt-5">
+          <FaqList
+            items={faqItems([
+              [m.how_faq_q1(), m.how_faq_a1()],
+              [m.how_faq_q2(), m.how_faq_a2()],
+              [m.how_faq_q3(), m.how_faq_a3()],
+              [m.how_faq_q4(), m.how_faq_a4()],
+              [m.how_faq_q5(), m.how_faq_a5()],
+              [m.how_faq_q6(), m.how_faq_a6()],
+              [m.how_faq_q7(), m.how_faq_a7()],
+              [m.how_faq_q8(), m.how_faq_a8()],
+            ])}
+          />
+        </div>
+      </section>
     </PageShell>
   );
 }

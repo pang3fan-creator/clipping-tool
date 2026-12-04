@@ -29,7 +29,7 @@ describe('structured data', () => {
     const [script] = pageStructuredData('/blog', {
       url: 'https://example.com/zh/blog?page=2',
       title: 'Blog',
-      locale: 'zh',
+      locale: 'zh' as never,
     });
     const graph = JSON.parse(script.children)['@graph'];
     expect(graph[2].url).toBe('https://example.com/zh/blog?page=2');

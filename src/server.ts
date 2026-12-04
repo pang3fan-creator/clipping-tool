@@ -62,6 +62,13 @@ export default {
       return withResponseSecurityHeaders(Response.redirect(incoming, 301));
     }
 
+    // 中文版已下线：/zh/xxx 永久跳到对应的英文页，不要让它落到 404。
+    if (incoming.pathname === '/zh' || incoming.pathname.startsWith('/zh/')) {
+      const rest = incoming.pathname.slice(3);
+      incoming.pathname = rest.startsWith('/') ? rest : `/${rest}`;
+      return withResponseSecurityHeaders(Response.redirect(incoming, 301));
+    }
+
     // Local E2E intentionally substitutes mail and disables external services.
     if (!(import.meta.env.DEV && import.meta.env.MODE === 'e2e')) {
       reportRuntimeConfig(websiteConfig, process.env, env, {

@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { PageShell, Section } from '@/components/marketing/page-shell';
+import { FaqList, faqItems } from '@/components/marketing/faq';
 import { cn } from '@/lib/utils';
 import { seo } from '@/lib/seo';
 import { m } from '@/locale/paraglide/messages';
@@ -166,12 +167,56 @@ function Page() {
         </p>
       </div>
 
-      <Section title={m.page_alt_s1_h()}>
-        <p>{m.page_alt_s1_p()}</p>
+      <Section title={m.alt_opus_h()}>
+        <p>{m.alt_opus_p()}</p>
       </Section>
-      <Section title={m.page_alt_s2_h()}>
-        <p>{m.page_alt_s2_p()}</p>
+
+      <Section title={m.alt_vizard_h()}>
+        <p>{m.alt_vizard_p()}</p>
       </Section>
+
+      <Section title={m.alt_eklipse_h()}>
+        <p>{m.alt_eklipse_p()}</p>
+      </Section>
+
+      <Section title={m.alt_openshorts_h()}>
+        <p>{m.alt_openshorts_p()}</p>
+      </Section>
+
+      <Section title={m.alt_eval_h()}>
+        <p>{m.alt_eval_p()}</p>
+        <p>{m.alt_eval_p2()}</p>
+      </Section>
+
+      <Section title={m.alt_agree_h()}>
+        <p>{m.alt_agree_p()}</p>
+        <p>{m.alt_agree_p2()}</p>
+      </Section>
+
+      <Section title={m.alt_when_cloud_h()}>
+        <p>{m.alt_when_cloud_p()}</p>
+      </Section>
+
+      <Section title={m.alt_when_local_h()}>
+        <p>{m.alt_when_local_p()}</p>
+      </Section>
+
+      <section>
+        <h2 className="text-2xl font-bold tracking-tight">{m.alt_faq_h()}</h2>
+        <div className="mt-5">
+          <FaqList
+            items={faqItems([
+              [m.alt_faq_q1(), m.alt_faq_a1()],
+              [m.alt_faq_q2(), m.alt_faq_a2()],
+              [m.alt_faq_q3(), m.alt_faq_a3()],
+              [m.alt_faq_q4(), m.alt_faq_a4()],
+              [m.alt_faq_q5(), m.alt_faq_a5()],
+              [m.alt_faq_q6(), m.alt_faq_a6()],
+              [m.alt_faq_q7(), m.alt_faq_a7()],
+            ])}
+          />
+        </div>
+      </section>
     </PageShell>
   );
 }

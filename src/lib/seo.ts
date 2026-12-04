@@ -95,8 +95,8 @@ export const metadata = ({
   // for <html lang> / hreflang which uses hyphens.
   const currentLocale = getLocale();
   const ogLocale = localeConfig[currentLocale].hreflang.replace('-', '_');
-  const alternateLocales = locales
-    .filter((l) => l !== currentLocale)
+  const alternateLocales = (locales as readonly Locale[])
+    .filter((l): l is Locale => String(l) !== String(currentLocale))
     .map((l) => localeConfig[l].hreflang.replace('-', '_'));
   const metadata: Array<{
     title?: string;

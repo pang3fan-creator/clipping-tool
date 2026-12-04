@@ -77,6 +77,7 @@ export function Clipper() {
 
   const [fileName, setFileName] = useState<string | null>(null);
   const [duration, setDuration] = useState(0);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [segments, setSegments] = useState<ClipSegment[]>([]);
   const [chunks, setChunks] = useState<TranscriptChunk[]>([]);
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -163,6 +164,10 @@ export function Clipper() {
       fileRef.current = file;
       setFileName(file.name);
       setDuration(seconds);
+      setPreviewUrl((old) => {
+        if (old) URL.revokeObjectURL(old);
+        return URL.createObjectURL(file);
+      });
       void analyze(file);
     },
     [analyze],
@@ -243,6 +248,10 @@ export function Clipper() {
     setDuration(0);
     setError(null);
     fileRef.current = null;
+    setPreviewUrl((old) => {
+      if (old) URL.revokeObjectURL(old);
+      return null;
+    });
     setStatus({ kind: 'idle' });
   }, [releaseRendered]);
 
@@ -315,9 +324,9 @@ export function Clipper() {
         </div>
       ) : null}
 
-      {status.kind === 'editor' && fileRef.current ? (
+      {status.kind === 'editor' && fileRef.current && previewUrl ? (
         <Editor
-          file={fileRef.current}
+          previewUrl={previewUrl}
           duration={duration}
           segments={segments}
           selected={selected}

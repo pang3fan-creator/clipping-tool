@@ -7,7 +7,6 @@ type ContentLocale = keyof typeof localeConfig;
 
 const contentLocales = {
   en: true,
-  zh: true,
 } as const satisfies Record<ContentLocale, true>;
 
 const defaultLocale: ContentLocale = 'en';

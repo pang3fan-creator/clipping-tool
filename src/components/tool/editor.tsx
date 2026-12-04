@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { IconScissors } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -8,7 +8,8 @@ import { cn } from '@/lib/utils';
 import { m } from '@/locale/paraglide/messages';
 
 interface EditorProps {
-  file: File;
+  /** 源视频的 blob URL，由父组件创建和释放 */
+  previewUrl: string;
   duration: number;
   segments: ClipSegment[];
   selected: Set<string>;
@@ -26,7 +27,7 @@ const MIN_CLIP_SECONDS = 3;
  * 是同一套居中裁逻辑，所以看到的就是导出的。
  */
 export function Editor({
-  file,
+  previewUrl,
   duration,
   segments,
   selected,
@@ -38,9 +39,6 @@ export function Editor({
   const [activeId, setActiveId] = useState<string | null>(
     segments[0]?.id ?? null,
   );
-
-  const url = useMemo(() => URL.createObjectURL(file), [file]);
-  useEffect(() => () => URL.revokeObjectURL(url), [url]);
 
   const active = segments.find((segment) => segment.id === activeId) ?? null;
 
@@ -74,7 +72,7 @@ export function Editor({
           <div className="aspect-[9/16] w-full overflow-hidden rounded-2xl bg-black">
             <video
               ref={videoRef}
-              src={url}
+              src={previewUrl}
               playsInline
               preload="auto"
               controls={false}
@@ -82,7 +80,8 @@ export function Editor({
               onLoadedMetadata={() => {
                 const video = videoRef.current;
                 if (!video) return;
-                video.currentTime = segments[0]?.start ?? 0;
+                // 定位到起始帧后往后再挪一点，否则 0 秒不会触发重绘，预览是黑的
+                video.currentTime = (segments[0]?.start ?? 0) + 0.3;
               }}
               onTimeUpdate={() => {
                 const video = videoRef.current;
