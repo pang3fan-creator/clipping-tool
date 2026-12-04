@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { PageShell, Section } from '@/components/marketing/page-shell';
+import { Clipper } from '@/components/tool/clipper';
 import { seo } from '@/lib/seo';
 import { m } from '@/locale/paraglide/messages';
 
@@ -23,6 +24,8 @@ function Page() {
         { title: m.nav_how_it_works(), href: '/how-it-works' },
       ]}
     >
+      <Clipper />
+
       <Section title={m.page_free_s1_h()}>
         <p>{m.page_free_s1_p()}</p>
       </Section>

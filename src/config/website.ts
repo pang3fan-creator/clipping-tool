@@ -47,7 +47,7 @@ export const websiteConfig: WebsiteConfig = {
     enableCredentialLogin: true,
   },
   blog: {
-    enable: true,
+    enable: false,
     paginationSize: 6,
   },
   mail: {

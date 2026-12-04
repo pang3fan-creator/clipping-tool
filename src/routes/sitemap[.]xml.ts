@@ -1,10 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { getBaseUrl } from '@/lib/urls';
 import { renderSitemap } from '@/lib/sitemap';
-import { getSortedPosts } from '@/lib/blog';
 import { getPageLocales } from '@/lib/pages';
-import { websiteConfig } from '@/config/website';
-import { locales, type Locale } from '@/lib/locale';
+import type { Locale } from '@/lib/locale';
 
 /**
  * Dynamic sitemap.xml
@@ -15,6 +13,9 @@ export const Route = createFileRoute('/sitemap.xml')({
     handlers: {
       GET: async () => {
         const base = getBaseUrl().replace(/\/$/, '');
+        // 只放我们真正想被收录的页面。模板自带的示例页（about/ai/changelog/
+        // roadmap/contact/waitlist/blog）没有任何站内入口，放进来只会浪费抓取。
+        const CONTENT_UPDATED = '2026-12-04';
         const staticUrls: {
           path: string;
           changefreq?: string;
@@ -22,36 +23,55 @@ export const Route = createFileRoute('/sitemap.xml')({
           lastmod?: string;
           availableLocales?: Locale[];
         }[] = [
-          { path: '/', changefreq: 'daily', priority: '1.0' },
+          {
+            path: '/',
+            changefreq: 'weekly',
+            priority: '1.0',
+            lastmod: CONTENT_UPDATED,
+          },
           {
             path: '/ai-clipping-tool',
             changefreq: 'monthly',
             priority: '0.8',
+            lastmod: CONTENT_UPDATED,
           },
           {
             path: '/free-clipping-tool',
             changefreq: 'monthly',
             priority: '0.8',
+            lastmod: CONTENT_UPDATED,
           },
-          { path: '/alternatives', changefreq: 'monthly', priority: '0.8' },
-          { path: '/how-it-works', changefreq: 'monthly', priority: '0.6' },
-          { path: '/about', changefreq: 'monthly' },
-          { path: '/ai', changefreq: 'monthly' },
-          { path: '/changelog', changefreq: 'weekly' },
-          { path: '/roadmap', changefreq: 'monthly' },
-          { path: '/contact', changefreq: 'monthly' },
-          { path: '/waitlist', changefreq: 'monthly' },
-          { path: '/terms', changefreq: 'monthly' },
-          { path: '/privacy', changefreq: 'monthly' },
-          { path: '/cookie', changefreq: 'monthly' },
+          {
+            path: '/alternatives',
+            changefreq: 'monthly',
+            priority: '0.7',
+            lastmod: CONTENT_UPDATED,
+          },
+          {
+            path: '/how-it-works',
+            changefreq: 'monthly',
+            priority: '0.6',
+            lastmod: CONTENT_UPDATED,
+          },
+          {
+            path: '/terms',
+            changefreq: 'yearly',
+            priority: '0.2',
+            lastmod: CONTENT_UPDATED,
+          },
+          {
+            path: '/privacy',
+            changefreq: 'yearly',
+            priority: '0.2',
+            lastmod: CONTENT_UPDATED,
+          },
+          {
+            path: '/cookie',
+            changefreq: 'yearly',
+            priority: '0.2',
+            lastmod: CONTENT_UPDATED,
+          },
         ];
-
-        if (websiteConfig.blog?.enable) {
-          staticUrls.push({ path: '/blog', changefreq: 'weekly' });
-        }
-        if (websiteConfig.payment?.enable) {
-          staticUrls.push({ path: '/pricing', changefreq: 'weekly' });
-        }
 
         const pages = staticUrls.map((page) => ({
           ...page,
@@ -61,34 +81,6 @@ export const Route = createFileRoute('/sitemap.xml')({
             ? getPageLocales(page.path.slice(1))
             : undefined,
         }));
-        if (websiteConfig.blog?.enable) {
-          const postsBySlug = new Map<
-            string,
-            { availableLocales: Locale[]; lastmod: string }
-          >();
-          for (const locale of locales) {
-            for (const post of getSortedPosts(locale)) {
-              const existing = postsBySlug.get(post.slug);
-              if (existing) {
-                existing.availableLocales.push(locale);
-              } else {
-                postsBySlug.set(post.slug, {
-                  availableLocales: [locale],
-                  lastmod: new Date(post.date).toISOString().slice(0, 10),
-                });
-              }
-            }
-          }
-          for (const [slug, post] of postsBySlug) {
-            pages.push({
-              path: `/blog/${slug}`,
-              changefreq: 'weekly',
-              lastmod: post.lastmod,
-              availableLocales: post.availableLocales,
-            });
-          }
-        }
-
         const sitemap = renderSitemap(base, pages);
 
         return new Response(sitemap, {

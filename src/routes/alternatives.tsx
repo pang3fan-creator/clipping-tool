@@ -17,8 +17,8 @@ interface Row {
   tool: string;
   where: string;
   upload: string;
-  watermark: string;
-  free: string;
+  best: string;
+  href?: string;
   ours?: boolean;
 }
 
@@ -28,37 +28,36 @@ function rows(): Row[] {
       tool: m.page_alt_row_ours(),
       where: m.page_alt_where_browser(),
       upload: m.page_alt_no(),
-      watermark: m.page_alt_no(),
-      free: m.page_alt_unlimited(),
+      best: m.page_alt_ours_best(),
       ours: true,
     },
     {
       tool: m.page_alt_row_opus(),
       where: m.page_alt_where_cloud(),
       upload: m.page_alt_yes(),
-      watermark: m.page_alt_yes(),
-      free: m.page_alt_limited(),
+      best: m.page_alt_opus_best(),
+      href: 'https://www.opus.pro/',
     },
     {
       tool: m.page_alt_row_vizard(),
       where: m.page_alt_where_cloud(),
       upload: m.page_alt_yes(),
-      watermark: m.page_alt_yes(),
-      free: m.page_alt_limited(),
+      best: m.page_alt_vizard_best(),
+      href: 'https://vizard.ai/',
     },
     {
       tool: m.page_alt_row_eklipse(),
       where: m.page_alt_where_cloud(),
       upload: m.page_alt_yes(),
-      watermark: m.page_alt_yes(),
-      free: m.page_alt_limited(),
+      best: m.page_alt_eklipse_best(),
+      href: 'https://www.eklipse.gg/',
     },
     {
       tool: m.page_alt_row_openshorts(),
       where: m.page_alt_where_local(),
       upload: m.page_alt_no(),
-      watermark: m.page_alt_no(),
-      free: m.page_alt_unlimited(),
+      best: m.page_alt_openshorts_best(),
+      href: 'https://github.com/Anil-matcha/Open-Shorts-AI-video-generator',
     },
   ];
 }
@@ -69,9 +68,22 @@ function Page() {
     m.page_alt_table_tool(),
     m.page_alt_table_runs(),
     m.page_alt_table_upload(),
-    m.page_alt_table_watermark(),
-    m.page_alt_table_free(),
+    m.page_alt_table_best(),
   ];
+
+  const toolCell = (row: Row) =>
+    row.href ? (
+      <a
+        href={row.href}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        className="underline decoration-hairline underline-offset-4 hover:decoration-primary"
+      >
+        {row.tool}
+      </a>
+    ) : (
+      row.tool
+    );
 
   return (
     <PageShell
@@ -106,17 +118,14 @@ function Page() {
               <tr
                 key={row.tool}
                 className={cn(
-                  'border-b border-hairline',
+                  'border-b border-hairline align-top',
                   row.ours && 'bg-blue-soft/50',
                 )}
               >
-                <td className="py-3 pr-4 font-semibold">{row.tool}</td>
+                <td className="py-3 pr-4 font-semibold">{toolCell(row)}</td>
                 <td className="py-3 pl-2 text-muted-foreground">{row.where}</td>
                 <td className="py-3 pl-2 text-muted-foreground">{row.upload}</td>
-                <td className="py-3 pl-2 text-muted-foreground">
-                  {row.watermark}
-                </td>
-                <td className="py-3 pl-2 text-muted-foreground">{row.free}</td>
+                <td className="py-3 pl-2 text-muted-foreground">{row.best}</td>
               </tr>
             ))}
           </tbody>
@@ -132,7 +141,7 @@ function Page() {
                 row.ours && 'border-primary/40 bg-blue-soft/50',
               )}
             >
-              <p className="font-semibold">{row.tool}</p>
+              <p className="font-semibold">{toolCell(row)}</p>
               <dl className="mt-2 space-y-1 text-sm">
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground">
@@ -146,19 +155,8 @@ function Page() {
                   </dt>
                   <dd>{row.upload}</dd>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">
-                    {m.page_alt_table_watermark()}
-                  </dt>
-                  <dd>{row.watermark}</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">
-                    {m.page_alt_table_free()}
-                  </dt>
-                  <dd>{row.free}</dd>
-                </div>
               </dl>
+              <p className="mt-2 text-sm text-muted-foreground">{row.best}</p>
             </li>
           ))}
         </ul>

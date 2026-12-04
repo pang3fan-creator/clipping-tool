@@ -41,9 +41,9 @@ export function PageShell({ title, lead, children, related }: PageShellProps) {
         aria-label={m.related_pages_title()}
         className="mt-16 border-t pt-8"
       >
-        <h2 className="text-xs font-bold uppercase tracking-[0.08em] text-muted-foreground">
+        <p className="text-xs font-bold uppercase tracking-[0.08em] text-muted-foreground">
           {m.related_pages_title()}
-        </h2>
+        </p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {related.map((page) => (
             <li key={page.href}>
