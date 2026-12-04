@@ -39,6 +39,10 @@ export async function transcribe(
 
   const { pipeline, env } = await import('@huggingface/transformers');
   env.allowLocalModels = false;
+  // ORT 的 wasm 有 26MB，放不进 Workers 静态资源，由 /ort/$file 从 R2 发
+  if (env.backends?.onnx?.wasm) {
+    env.backends.onnx.wasm.wasmPaths = '/ort/';
+  }
 
   const downloads = new Map<string, DownloadEntry>();
   const reportDownload = () => {

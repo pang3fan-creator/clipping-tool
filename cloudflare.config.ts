@@ -28,7 +28,7 @@ export const OPTIONAL_WORKER_ENV_KEYS = [
 
 export default defineConfig({
   worker: {
-    name: 'mkfast-template',
+    name: 'clippingtool',
     compatibilityDate: '2025-09-02',
     compatibilityFlags: [
       'nodejs_compat',
@@ -36,7 +36,6 @@ export default defineConfig({
       'global_fetch_strictly_public',
     ],
     entrypoint: './src/server.ts',
-    logpush: true,
     observability: {
       logs: {
         enabled: true,
@@ -44,24 +43,23 @@ export default defineConfig({
       },
       traces: {
         enabled: true,
-        persist: true,
         headSamplingRate: 1,
       },
     },
-    domains: ['demo.tanstarter.dev'],
+    domains: ['clippingtool.app', 'www.clippingtool.app'],
     env: {
       VITE_BASE_URL: bindings.secret(),
       BETTER_AUTH_SECRET: bindings.secret(),
 
       DB: bindings.d1({
-        name: 'mkfast-template',
-        id: 'dc34f04a-3445-4b5c-bf61-c4ec2328e239',
+        name: 'clippingtool',
+        id: '8140c9e7-48c9-487e-b32e-55b41f69e5af',
       }),
       CACHE: bindings.kv({
-        id: 'd3433bea8e7549da914f1f76dc73573c',
+        id: 'c7c7384e3c464e1298755ee3b8d4d2fb',
       }),
       BUCKET: bindings.r2({
-        name: 'mkfast-template',
+        name: 'clippingtool',
       }),
     },
   },

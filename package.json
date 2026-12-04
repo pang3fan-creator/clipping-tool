@@ -31,7 +31,7 @@
     "locale:sort": "tsx scripts/sort-locale-keys.ts",
     "locale:check": "tsx scripts/check-locale-keys.ts",
     "locale:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/locale/paraglide --strategy url cookie baseLocale --emit-ts-declarations --is-server 'import.meta.env?.SSR === true'",
-    "deploy": "cf deploy",
+    "deploy": "node scripts/deploy.mjs",
     "postinstall": "pnpm run cf-typegen",
     "assets:generate": "tsx scripts/generate-image-assets.ts",
     "email:dev": "pnpm run locale:compile && email dev --dir src/mail/templates --port 3333",
