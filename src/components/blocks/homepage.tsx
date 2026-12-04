@@ -1,31 +1,23 @@
-import HeroSection from '@/components/blocks/hero';
-import LogoCloudSection from '@/components/blocks/logo-cloud';
-import FeaturesSection from '@/components/blocks/features';
-import Features2Section from '@/components/blocks/features2';
-import CallToActionSection from '@/components/blocks/calltoaction';
-import StatsSection from '@/components/blocks/stats';
-import IntegrationSection from '@/components/blocks/integration';
-import Integration2Section from '@/components/blocks/integration2';
-import PricingSection from '@/components/blocks/pricing';
-import FaqSection from '@/components/blocks/faqs';
-import TestimonialsSection from '@/components/blocks/testimonials';
-import NewsletterCard from '@/components/blocks/newsletter-card';
+import { Clipper } from '@/components/tool/clipper';
+import { m } from '@/locale/paraglide/messages';
 
 export function HomePage() {
   return (
-    <div className="flex flex-col">
-      <HeroSection />
-      <LogoCloudSection />
-      <FeaturesSection />
-      <Features2Section />
-      <CallToActionSection />
-      <StatsSection />
-      <IntegrationSection />
-      <Integration2Section />
-      <PricingSection />
-      <FaqSection />
-      <TestimonialsSection />
-      <NewsletterCard />
-    </div>
+    <main className="mx-auto flex w-full max-w-5xl flex-col items-center px-6 pt-16 pb-24 text-center md:pt-24">
+      <h1 className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-balance md:text-7xl">
+        {m.home_hero_title()}
+      </h1>
+      <p className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-[1.65]">
+        {m.home_hero_lead()}
+      </p>
+
+      <div className="mt-12 flex w-full justify-center md:mt-14">
+        <Clipper />
+      </div>
+
+      <p className="mt-8 text-sm text-muted-foreground">
+        {m.home_trust_line()}
+      </p>
+    </main>
   );
 }
