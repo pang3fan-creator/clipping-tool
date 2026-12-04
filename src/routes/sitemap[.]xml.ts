@@ -23,6 +23,18 @@ export const Route = createFileRoute('/sitemap.xml')({
           availableLocales?: Locale[];
         }[] = [
           { path: '/', changefreq: 'daily', priority: '1.0' },
+          {
+            path: '/ai-clipping-tool',
+            changefreq: 'monthly',
+            priority: '0.8',
+          },
+          {
+            path: '/free-clipping-tool',
+            changefreq: 'monthly',
+            priority: '0.8',
+          },
+          { path: '/alternatives', changefreq: 'monthly', priority: '0.8' },
+          { path: '/how-it-works', changefreq: 'monthly', priority: '0.6' },
           { path: '/about', changefreq: 'monthly' },
           { path: '/ai', changefreq: 'monthly' },
           { path: '/changelog', changefreq: 'weekly' },

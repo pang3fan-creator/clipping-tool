@@ -11,8 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AiClippingToolRouteImport } from './routes/ai-clipping-tool'
+import { Route as AlternativesRouteImport } from './routes/alternatives'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FreeClippingToolRouteImport } from './routes/free-clipping-tool'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as ManifestDotjsonRouteImport } from './routes/manifest[.]json'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -67,6 +71,16 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiClippingToolRoute = AiClippingToolRouteImport.update({
+  id: '/ai-clipping-tool',
+  path: '/ai-clipping-tool',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlternativesRoute = AlternativesRouteImport.update({
+  id: '/alternatives',
+  path: '/alternatives',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -75,6 +89,16 @@ const AuthRoute = AuthRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeClippingToolRoute = FreeClippingToolRouteImport.update({
+  id: '/free-clipping-tool',
+  path: '/free-clipping-tool',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ManifestDotjsonRoute = ManifestDotjsonRouteImport.update({
@@ -296,8 +320,12 @@ const ApiAuthExtensionGoogleRoute = ApiAuthExtensionGoogleRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/ai-clipping-tool': typeof AiClippingToolRoute
+  '/alternatives': typeof AlternativesRoute
   '/auth': typeof AuthRouteWithChildren
   '/dashboard': typeof DashboardRouteWithChildren
+  '/free-clipping-tool': typeof FreeClippingToolRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/manifest.json': typeof ManifestDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRouteWithChildren
@@ -344,7 +372,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-clipping-tool': typeof AiClippingToolRoute
+  '/alternatives': typeof AlternativesRoute
   '/auth': typeof AuthRouteWithChildren
+  '/free-clipping-tool': typeof FreeClippingToolRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/manifest.json': typeof ManifestDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -392,8 +424,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/ai-clipping-tool': typeof AiClippingToolRoute
+  '/alternatives': typeof AlternativesRoute
   '/auth': typeof AuthRouteWithChildren
   '/dashboard': typeof DashboardRouteWithChildren
+  '/free-clipping-tool': typeof FreeClippingToolRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/manifest.json': typeof ManifestDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRouteWithChildren
@@ -443,8 +479,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/ai-clipping-tool'
+    | '/alternatives'
     | '/auth'
     | '/dashboard'
+    | '/free-clipping-tool'
+    | '/how-it-works'
     | '/manifest.json'
     | '/robots.txt'
     | '/settings'
@@ -491,7 +531,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ai-clipping-tool'
+    | '/alternatives'
     | '/auth'
+    | '/free-clipping-tool'
+    | '/how-it-works'
     | '/manifest.json'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -538,8 +582,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/ai-clipping-tool'
+    | '/alternatives'
     | '/auth'
     | '/dashboard'
+    | '/free-clipping-tool'
+    | '/how-it-works'
     | '/manifest.json'
     | '/robots.txt'
     | '/settings'
@@ -588,8 +636,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  AiClippingToolRoute: typeof AiClippingToolRoute
+  AlternativesRoute: typeof AlternativesRoute
   AuthRoute: typeof AuthRouteWithChildren
   DashboardRoute: typeof DashboardRouteWithChildren
+  FreeClippingToolRoute: typeof FreeClippingToolRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   ManifestDotjsonRoute: typeof ManifestDotjsonRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SettingsRoute: typeof SettingsRouteWithChildren
@@ -635,6 +687,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-clipping-tool': {
+      id: '/ai-clipping-tool'
+      path: '/ai-clipping-tool'
+      fullPath: '/ai-clipping-tool'
+      preLoaderRoute: typeof AiClippingToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alternatives': {
+      id: '/alternatives'
+      path: '/alternatives'
+      fullPath: '/alternatives'
+      preLoaderRoute: typeof AlternativesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -647,6 +713,20 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-clipping-tool': {
+      id: '/free-clipping-tool'
+      path: '/free-clipping-tool'
+      fullPath: '/free-clipping-tool'
+      preLoaderRoute: typeof FreeClippingToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/manifest.json': {
@@ -1024,8 +1104,12 @@ const SettingsRouteWithChildren = SettingsRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  AiClippingToolRoute: AiClippingToolRoute,
+  AlternativesRoute: AlternativesRoute,
   AuthRoute: AuthRouteWithChildren,
   DashboardRoute: DashboardRouteWithChildren,
+  FreeClippingToolRoute: FreeClippingToolRoute,
+  HowItWorksRoute: HowItWorksRoute,
   ManifestDotjsonRoute: ManifestDotjsonRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SettingsRoute: SettingsRouteWithChildren,

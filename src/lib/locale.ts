@@ -92,6 +92,10 @@ export function getCanonicalPathname(pathname: string) {
 export const LOCALIZED_PATHS = new Set([
   '/',
   '/about',
+  '/ai-clipping-tool',
+  '/alternatives',
+  '/free-clipping-tool',
+  '/how-it-works',
   '/ai',
   '/blog',
   '/changelog',

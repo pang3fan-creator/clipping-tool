@@ -6,17 +6,27 @@ import { Routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 
 export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
+  const toolLinks = [
+    { title: m.nav_ai_clipping_tool(), to: '/ai-clipping-tool' },
+    { title: m.nav_free_clipping_tool(), to: '/free-clipping-tool' },
+    { title: m.nav_alternatives(), to: '/alternatives' },
+    { title: m.nav_how_it_works(), to: '/how-it-works' },
+  ];
+
   const legalLinks = [
     { title: m.nav_privacy_policy_title(), to: Routes.PrivacyPolicy },
     { title: m.nav_terms_of_service_title(), to: Routes.TermsOfService },
     { title: m.nav_cookie_policy_title(), to: Routes.CookiePolicy },
   ];
 
+  const linkClass =
+    'text-sm text-muted-foreground transition-colors hover:text-foreground';
+
   return (
     <footer className={cn('border-t', className)}>
       <Container className="px-4">
         <div className="flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-sm">
+          <div className="max-w-xs">
             <Link
               to="/"
               className="text-lg font-bold tracking-tight text-foreground"
@@ -28,17 +38,30 @@ export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
             </p>
           </div>
 
-          <nav className="flex flex-wrap gap-x-6 gap-y-2">
-            {legalLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {link.title}
-              </Link>
-            ))}
-          </nav>
+          <div className="flex flex-col gap-6 sm:flex-row sm:gap-14">
+            <nav>
+              <ul className="space-y-2">
+                {toolLinks.map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className={linkClass}>
+                      {link.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav>
+              <ul className="space-y-2">
+                {legalLinks.map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className={linkClass}>
+                      {link.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
 
         <div className="border-t py-6">
