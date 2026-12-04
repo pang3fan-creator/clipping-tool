@@ -54,6 +54,14 @@ const reportRuntimeConfig = createRuntimeConfigReporter((issues) => {
 
 export default {
   async fetch(request: Request) {
+    // www 统一 301 到裸域：两个 host 都能打开会导致重复收录。
+    // 放在最前面，www 请求不进入后面的中间件和 SSR。
+    const incoming = new URL(request.url);
+    if (incoming.hostname.startsWith('www.')) {
+      incoming.hostname = incoming.hostname.slice(4);
+      return withResponseSecurityHeaders(Response.redirect(incoming, 301));
+    }
+
     // Local E2E intentionally substitutes mail and disables external services.
     if (!(import.meta.env.DEV && import.meta.env.MODE === 'e2e')) {
       reportRuntimeConfig(websiteConfig, process.env, env, {
