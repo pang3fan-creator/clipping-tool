@@ -797,9 +797,17 @@
   "upload_drop_title": "Drop a video to begin",
   "upload_drop_hint": "MP4, MOV or WebM, up to 30 minutes",
   "upload_browse": "Choose a file",
-  "upload_picked": "Selected: {name}",
   "upload_size_limit": "That file is larger than 30 minutes of video.",
   "gpu_missing_title": "This browser can't run the tool",
   "gpu_missing_body": "The clipping happens inside your browser and needs WebGPU. Newer Chrome, Edge and Safari have it; Firefox and most Linux browsers do not yet.",
-  "upload_unreadable": "That file could not be read as a video."
+  "tool_stage_audio": "Reading the audio track from your file…",
+  "tool_stage_model": "Loading the speech model — the first run downloads about 560 MB, then it's cached",
+  "tool_stage_transcribe": "Transcribing…",
+  "tool_error_audio": "That file has no audio track, so there's nothing to transcribe.",
+  "tool_error_generic": "That file didn't work. Try another one.",
+  "tool_stage_render": "Rendering the clip…",
+  "tool_picked": "Picked {count} clips from your video",
+  "tool_render": "Render",
+  "tool_download": "Download the clip",
+  "tool_error_render": "Rendering failed. Try another clip."
 }

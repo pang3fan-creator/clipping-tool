@@ -797,9 +797,17 @@
   "upload_drop_title": "拖入视频开始",
   "upload_drop_hint": "MP4、MOV 或 WebM，30 分钟以内",
   "upload_browse": "选择文件",
-  "upload_picked": "已选择：{name}",
   "upload_size_limit": "这个文件超过 30 分钟的视频量了。",
   "gpu_missing_title": "这个浏览器跑不了",
   "gpu_missing_body": "切片在浏览器本地完成，需要 WebGPU。较新的 Chrome、Edge 和 Safari 支持；Firefox 和多数 Linux 浏览器还不行。",
-  "upload_unreadable": "这个文件读不出视频信息。"
+  "tool_stage_audio": "正在读取文件里的音轨…",
+  "tool_stage_model": "正在加载语音模型 —— 第一次要下约 560MB，之后走缓存",
+  "tool_stage_transcribe": "正在转录…",
+  "tool_error_audio": "这个文件没有音轨，转不了。",
+  "tool_error_generic": "这个文件没处理成功，换一个试试。",
+  "tool_stage_render": "正在渲染切片…",
+  "tool_picked": "从你的视频里挑出了 {count} 个片段",
+  "tool_render": "渲染",
+  "tool_download": "下载这个切片",
+  "tool_error_render": "渲染失败了，换一段试试。"
 }
