@@ -1105,5 +1105,6 @@
   "how_session_p3": "The one thing that persists is the downloaded model weights in the browser cache, and your exported files in the downloads folder.",
   "home_crop_caption": "The white window is what survives: it always sits in the middle, so a subject that drifts to one side gets cropped.",
   "img_source_frame_alt": "A 16:9 podcast recording with the middle 9:16 area outlined in white",
-  "img_crop_frame_alt": "The same frame cut down to 9:16, with the subject pushed to the left edge"
+  "img_crop_frame_alt": "The same frame cut down to 9:16, with the subject pushed to the left edge",
+  "link_try_it": "Try it with your own video"
 }

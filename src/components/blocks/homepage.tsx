@@ -37,6 +37,26 @@ function openFilePicker() {
   input.click();
 }
 
+/**
+ * DESIGN.md 的 text-link-arrow：钴蓝文字 + 尾巴箭头。
+ * 页面里重复主 CTA 用它，不加按钮，免得每一屏都在喊。
+ */
+function TryLink({ className }: { className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={openFilePicker}
+      className={cn(
+        'group inline-flex min-h-11 items-center gap-1.5 text-[16px] font-bold text-primary transition-colors hover:text-primary/75',
+        className
+      )}
+    >
+      {m.link_try_it()}
+      <IconArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+    </button>
+  );
+}
+
 const STATS = [
   ['home_stat_1_value', 'home_stat_1_label'],
   ['home_stat_2_value', 'home_stat_2_label'],
@@ -185,6 +205,7 @@ function Sample() {
           <p className="mt-5 text-[1rem] leading-[1.65] text-muted-foreground md:text-body-lg md:leading-[1.65]">
             {m.home_sample_p()}
           </p>
+          <TryLink className="mt-6" />
         </div>
 
         <div className="order-first rounded-pastel bg-blue-soft p-6 md:order-none md:p-10">
@@ -295,6 +316,8 @@ function Checklist() {
           </div>
         ))}
       </div>
+
+      <TryLink className="mt-8" />
     </section>
   );
 }
