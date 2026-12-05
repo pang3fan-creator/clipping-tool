@@ -9,7 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { websiteConfig } from '@/config/website';
+import { Brand } from '@/components/layout/brand';
 import { useScroll } from '@/hooks/use-scroll';
 import { cn } from '@/lib/utils';
 import { m } from '@/locale/paraglide/messages';
@@ -24,17 +24,6 @@ const NAV_LINKS = [
   ['nav_alternatives', '/alternatives'],
   ['nav_how_it_works', '/how-it-works'],
 ] as const;
-
-function Brand() {
-  return (
-    <Link
-      to="/"
-      className="font-display text-[19px] font-bold tracking-[-0.01em] text-foreground"
-    >
-      {websiteConfig.metadata?.name}
-    </Link>
-  );
-}
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
@@ -116,9 +105,8 @@ export function Navbar({ scroll = true }: NavbarProps) {
           </SheetTrigger>
           <SheetContent side="right" className="w-[86%] gap-6 p-6">
             <SheetHeader className="p-0">
-              <SheetTitle className="font-display text-[19px] font-bold">
-                {websiteConfig.metadata?.name}
-              </SheetTitle>
+              <SheetTitle className="sr-only">{m.nav_pages()}</SheetTitle>
+              <Brand />
             </SheetHeader>
             <nav aria-label={m.nav_pages()}>
               <NavLinks onNavigate={() => setOpen(false)} />

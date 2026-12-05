@@ -144,10 +144,16 @@ function WhyBand() {
   return (
     <section className="px-2 md:px-9">
       <div className="mx-auto w-full max-w-[1368px] rounded-[32px] bg-primary px-6 py-16 text-primary-foreground md:rounded-pastel md:px-14 md:py-24">
-        <div className="grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-16">
-          <h2 className="text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
-            {m.home_why_h()}
-          </h2>
+        <div className="grid gap-8 md:grid-cols-[0.95fr_1.05fr] md:items-center md:gap-16">
+          <div>
+            <h2 className="text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
+              {m.home_why_h()}
+            </h2>
+            {/* 色带里的嵌套卡：把这一句从正文里拎出来当引语，右半边才不空 */}
+            <p className="mt-8 rounded-media bg-blue-deep px-6 py-6 text-[18px] font-semibold leading-[1.45] text-white md:px-8 md:py-7 md:text-[22px]">
+              {m.home_why_quote()}
+            </p>
+          </div>
           <div>
             <p className="text-[1.0625rem] leading-[1.65] text-primary-foreground/85 md:text-[1.25rem] md:leading-[1.6]">
               {m.home_why_p()}
@@ -349,9 +355,9 @@ function Faq() {
 /** 收尾：第二条钴蓝色带，把动作收回来。 */
 function FinalCta() {
   return (
-    <section className="px-2 md:px-9">
+    <section className="px-2 pb-16 md:px-9 md:pb-24">
       <div className="mx-auto w-full max-w-[1368px] rounded-[32px] bg-primary px-6 py-16 text-center text-primary-foreground md:rounded-pastel md:px-14 md:py-24">
-        <h2 className="mx-auto max-w-[680px] text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
+        <h2 className="mx-auto max-w-[800px] text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
           {m.home_cta_h()}
         </h2>
         <p className="mx-auto mt-5 max-w-[600px] text-[1rem] leading-[1.65] text-primary-foreground/85 md:text-body-lg md:leading-[1.65]">

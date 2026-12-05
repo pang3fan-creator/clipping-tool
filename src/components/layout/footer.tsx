@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { Brand } from '@/components/layout/brand';
 import { websiteConfig } from '@/config/website';
 import { m } from '@/locale/paraglide/messages';
 import { Routes } from '@/lib/routes';
@@ -35,12 +36,7 @@ export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
       <div className="mx-auto w-full max-w-[1200px] px-6">
         <div className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8 md:py-16">
           <div className="max-w-[320px]">
-            <Link
-              to="/"
-              className="font-display text-[19px] font-bold tracking-[-0.01em] text-foreground"
-            >
-              {websiteConfig.metadata?.name}
-            </Link>
+            <Brand />
             <p className="mt-3 text-[15px] leading-[1.6] text-muted-foreground">
               {m.footer_tagline()}
             </p>

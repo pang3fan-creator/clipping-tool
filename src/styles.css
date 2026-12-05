@@ -59,6 +59,8 @@
   --color-hairline: #e4e2e7;
   --color-blue-soft: #e9f2fe;
   --color-blue-light: #4d8ced;
+  /* 色带里的嵌套卡：live 站点用的是这个深蓝，比 blue-light 稳 */
+  --color-blue-deep: #123263;
   --color-purple: #964ac0;
   --color-purple-soft: #f8eefe;
   --color-surface-dark: #1f1f21;
