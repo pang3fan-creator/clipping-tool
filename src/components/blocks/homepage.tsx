@@ -318,6 +318,47 @@ function Limits() {
             </div>
           ))}
         </div>
+
+        {/* 中心裁切到底裁掉什么：左边是完整画框，白框里是活下来的部分 */}
+        <figure className="mx-auto mt-14 max-w-[820px] md:mt-16">
+          <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
+            <div className="relative w-full overflow-hidden rounded-media">
+              <img
+                src="/media/source-frame.jpg"
+                alt={m.img_source_frame_alt()}
+                width={1280}
+                height={720}
+                loading="lazy"
+                className="block w-full"
+              />
+              {/* 窗口两侧压暗：中间那条 9:16 的带子才是活下来的部分 */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-[34.18%] bg-ink/60"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-[34.18%] bg-ink/60"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-1/2 w-[31.64%] -translate-x-1/2 border-2 border-white/85"
+              />
+            </div>
+            <IconArrowRight className="hidden size-5 shrink-0 text-white/50 sm:block" />
+            <img
+              src="/media/crop-frame.jpg"
+              alt={m.img_crop_frame_alt()}
+              width={405}
+              height={720}
+              loading="lazy"
+              className="w-[31.6%] rounded-media sm:w-[176px] sm:shrink-0"
+            />
+          </div>
+          <figcaption className="mt-5 text-center text-[13px] leading-[1.6] text-white/55">
+            {m.home_crop_caption()}
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

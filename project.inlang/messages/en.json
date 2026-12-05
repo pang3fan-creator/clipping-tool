@@ -1102,5 +1102,8 @@
   "how_session_h": "What happens to your file when you close the tab",
   "how_session_p": "It is gone from the page, and it was never anywhere else. The File object the browser handed to the page holds a reference to your disk; the decoded audio, the transcript and the render buffer live in the tab's memory. Closing the tab releases all of it.",
   "how_session_p2": "There is no resume state and no server-side session, which is the same property that makes the tool private. If you reload halfway through a long transcription, you start again from the file.",
-  "how_session_p3": "The one thing that persists is the downloaded model weights in the browser cache, and your exported files in the downloads folder."
+  "how_session_p3": "The one thing that persists is the downloaded model weights in the browser cache, and your exported files in the downloads folder.",
+  "home_crop_caption": "The white window is what survives: it always sits in the middle, so a subject that drifts to one side gets cropped.",
+  "img_source_frame_alt": "A 16:9 podcast recording with the middle 9:16 area outlined in white",
+  "img_crop_frame_alt": "The same frame cut down to 9:16, with the subject pushed to the left edge"
 }
