@@ -30,8 +30,6 @@ export function FaqList({ items }: { items: FaqItem[] }) {
   );
 }
 
-export function faqItems(
-  entries: [string, string][],
-): FaqItem[] {
+export function faqItems(entries: [string, string][]): FaqItem[] {
   return entries.map(([question, answer]) => ({ question, answer }));
 }

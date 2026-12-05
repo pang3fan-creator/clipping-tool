@@ -65,7 +65,7 @@ export async function renderClip(options: RenderOptions): Promise<Blob> {
         if (!canvas) {
           canvas = new OffscreenCanvas(
             sample.displayWidth,
-            sample.displayHeight,
+            sample.displayHeight
           );
           ctx = canvas.getContext('2d');
         }
@@ -107,7 +107,7 @@ function drawSubtitle(
   ctx: OffscreenCanvasRenderingContext2D,
   width: number,
   height: number,
-  text: string,
+  text: string
 ): void {
   const fontSize = Math.round(height * 0.038);
   const lineHeight = fontSize * 1.32;
@@ -137,7 +137,7 @@ function drawSubtitle(
     boxTop,
     blockWidth + padX * 2,
     blockHeight + padY * 2,
-    fontSize * 0.32,
+    fontSize * 0.32
   );
 
   ctx.fillStyle = '#ffffff';
@@ -150,7 +150,7 @@ function drawSubtitle(
 function wrapText(
   ctx: OffscreenCanvasRenderingContext2D,
   text: string,
-  maxWidth: number,
+  maxWidth: number
 ): string[] {
   const words = text.split(/\s+/).filter(Boolean);
   const lines: string[] = [];
@@ -177,7 +177,7 @@ function roundRect(
   y: number,
   width: number,
   height: number,
-  radius: number,
+  radius: number
 ): void {
   ctx.beginPath();
   ctx.roundRect(x, y, width, height, radius);

@@ -37,7 +37,7 @@ export function Editor({
 }: EditorProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [activeId, setActiveId] = useState<string | null>(
-    segments[0]?.id ?? null,
+    segments[0]?.id ?? null
   );
 
   const active = segments.find((segment) => segment.id === activeId) ?? null;
@@ -114,7 +114,7 @@ export function Editor({
                     'rounded-2xl border p-4 transition-colors',
                     checked
                       ? 'border-primary/40 bg-blue-soft/40'
-                      : 'border-hairline bg-background',
+                      : 'border-hairline bg-background'
                   )}
                 >
                   <div className="flex items-start gap-3">
@@ -131,13 +131,16 @@ export function Editor({
                           onClick={() => play(segment)}
                           className="font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
                         >
-                          {formatTime(segment.start)} – {formatTime(segment.end)}
+                          {formatTime(segment.start)} –{' '}
+                          {formatTime(segment.end)}
                           <span className="ml-2 no-underline">
                             {formatDuration(length)}
                           </span>
                         </button>
                       </div>
-                      <p className="mt-2 line-clamp-3 text-sm">{segment.text}</p>
+                      <p className="mt-2 line-clamp-3 text-sm">
+                        {segment.text}
+                      </p>
 
                       <div className="mt-4 space-y-2">
                         <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -155,16 +158,16 @@ export function Editor({
                             ) as number[];
                             const start = Math.min(
                               next[0],
-                              next[1] - MIN_CLIP_SECONDS,
+                              next[1] - MIN_CLIP_SECONDS
                             );
                             const end = Math.max(
                               next[1],
-                              next[0] + MIN_CLIP_SECONDS,
+                              next[0] + MIN_CLIP_SECONDS
                             );
                             onTrim(
                               segment.id,
                               Math.max(0, start),
-                              Math.min(duration, end),
+                              Math.min(duration, end)
                             );
                             seek(Math.max(0, start));
                           }}

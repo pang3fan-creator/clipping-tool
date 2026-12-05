@@ -64,8 +64,8 @@ export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
 
         <div className="border-t border-hairline py-6">
           <span className="text-[13px] text-muted-foreground">
-            &copy; {new Date().getFullYear()}{' '}
-            {websiteConfig.metadata?.name}. {m.footer_rights_reserved()}
+            &copy; {new Date().getFullYear()} {websiteConfig.metadata?.name}.{' '}
+            {m.footer_rights_reserved()}
           </span>
         </div>
       </div>

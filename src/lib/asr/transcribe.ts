@@ -33,7 +33,7 @@ export async function transcribe(
     model: AsrModel;
     durationSeconds: number;
     onProgress?: (progress: TranscribeProgress) => void;
-  },
+  }
 ): Promise<Transcript> {
   const { model, durationSeconds, onProgress } = options;
 

@@ -37,10 +37,7 @@ export function PageShell({ title, lead, children, related }: PageShellProps) {
         </Link>
       </div>
 
-      <nav
-        aria-label={m.related_pages_title()}
-        className="mt-16 border-t pt-8"
-      >
+      <nav aria-label={m.related_pages_title()} className="mt-16 border-t pt-8">
         <p className="text-xs font-bold uppercase tracking-[0.08em] text-muted-foreground">
           {m.related_pages_title()}
         </p>

@@ -106,7 +106,7 @@ function Page() {
                   key={header}
                   className={cn(
                     'py-3 pr-4 text-xs font-bold uppercase tracking-[0.06em] text-muted-foreground',
-                    index > 0 && 'pl-2',
+                    index > 0 && 'pl-2'
                   )}
                 >
                   {header}
@@ -120,12 +120,14 @@ function Page() {
                 key={row.tool}
                 className={cn(
                   'border-b border-hairline align-top',
-                  row.ours && 'bg-blue-soft/50',
+                  row.ours && 'bg-blue-soft/50'
                 )}
               >
                 <td className="py-3 pr-4 font-semibold">{toolCell(row)}</td>
                 <td className="py-3 pl-2 text-muted-foreground">{row.where}</td>
-                <td className="py-3 pl-2 text-muted-foreground">{row.upload}</td>
+                <td className="py-3 pl-2 text-muted-foreground">
+                  {row.upload}
+                </td>
                 <td className="py-3 pl-2 text-muted-foreground">{row.best}</td>
               </tr>
             ))}
@@ -139,7 +141,7 @@ function Page() {
               key={row.tool}
               className={cn(
                 'rounded-2xl border border-hairline p-4',
-                row.ours && 'border-primary/40 bg-blue-soft/50',
+                row.ours && 'border-primary/40 bg-blue-soft/50'
               )}
             >
               <p className="font-semibold">{toolCell(row)}</p>

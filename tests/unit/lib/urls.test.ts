@@ -84,7 +84,9 @@ describe('base and canonical URLs', () => {
 describe('getPathWithLocale', () => {
   test('strips an existing locale before applying the target one', () => {
     expect(getPathWithLocale('/zh/dashboard', 'en')).toBe('/dashboard');
-    expect(getPathWithLocale('/dashboard', 'zh' as never)).toBe('/zh/dashboard');
+    expect(getPathWithLocale('/dashboard', 'zh' as never)).toBe(
+      '/zh/dashboard'
+    );
   });
 
   test('handles the localized root', () => {

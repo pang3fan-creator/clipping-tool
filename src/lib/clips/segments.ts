@@ -31,7 +31,7 @@ const SENTENCE_END = /[.!?。！？]["')\]]?$/;
  */
 export function buildSegments(
   chunks: TranscriptChunk[],
-  limit = 5,
+  limit = 5
 ): ClipSegment[] {
   const segments: ClipSegment[] = [];
   let current: TranscriptChunk[] = [];
@@ -73,7 +73,7 @@ export function buildSegments(
 export function cuesForRange(
   chunks: TranscriptChunk[],
   start: number,
-  end: number,
+  end: number
 ): SegmentCue[] {
   return chunks
     .filter((chunk) => chunk.end > start && chunk.start < end)

@@ -25,7 +25,7 @@ export class NoAudioTrackError extends Error {
  */
 export async function extractMono16k(
   file: File,
-  onProgress?: (progress: AudioProgress) => void,
+  onProgress?: (progress: AudioProgress) => void
 ): Promise<Float32Array> {
   const input = new Input({
     source: new BlobSource(file),
@@ -52,7 +52,10 @@ export async function extractMono16k(
     const resampled = await resampleBlock(mono, sourceRate);
     const room = out.length - outOffset;
     const take = Math.min(resampled.length, room);
-    out.set(take === resampled.length ? resampled : resampled.subarray(0, take), outOffset);
+    out.set(
+      take === resampled.length ? resampled : resampled.subarray(0, take),
+      outOffset
+    );
     outOffset += take;
     block = new Float32Array(blockFrames);
     blockLength = 0;
@@ -93,7 +96,7 @@ export async function extractMono16k(
  */
 async function resampleBlock(
   mono: Float32Array,
-  sourceRate: number,
+  sourceRate: number
 ): Promise<Float32Array> {
   const frames = Math.round((mono.length * TARGET_RATE) / sourceRate);
   if (frames <= 0) return new Float32Array(0);

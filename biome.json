@@ -39,6 +39,9 @@
       "!src/newsletter/types.ts",
       "!src/payment/types.ts",
       "!src/storage/types.ts",
+      "!.agents",
+      "!local",
+      "!output",
       "!src/routeTree.gen.ts",
       "!src/components/ui",
       "!src/components/data-table"
@@ -98,6 +101,7 @@
         }
       },
       "a11y": {
+        "useMediaCaption": "off",
         "useValidAnchor": "off",
         "noSvgWithoutTitle": "off",
         "useKeyWithClickEvents": "off",

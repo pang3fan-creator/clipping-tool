@@ -87,7 +87,6 @@ export function Clipper() {
   const fileRef = useRef<File | null>(null);
   const renderedRef = useRef<RenderedClip[]>([]);
 
-
   useEffect(() => {
     let alive = true;
     detectGpu().then((state) => {
@@ -106,47 +105,50 @@ export function Clipper() {
 
   useEffect(() => () => releaseRendered(), [releaseRendered]);
 
-  const analyze = useCallback(async (file: File) => {
-    setError(null);
-    setStatus({ kind: 'busy', stage: 'audio', percent: 0 });
+  const analyze = useCallback(
+    async (file: File) => {
+      setError(null);
+      setStatus({ kind: 'busy', stage: 'audio', percent: 0 });
 
-    try {
-      const pcm = await extractMono16k(file, ({ seconds, totalSeconds }) => {
-        setStatus({
-          kind: 'busy',
-          stage: 'audio',
-          percent: totalSeconds > 0 ? (seconds / totalSeconds) * 100 : 0,
-        });
-      });
-
-      setStatus({ kind: 'busy', stage: 'model', percent: 0 });
-      const transcript = await transcribe(pcm, {
-        model: pickAsrModel(),
-        durationSeconds: duration,
-        onProgress: ({ phase, percent }) => {
+      try {
+        const pcm = await extractMono16k(file, ({ seconds, totalSeconds }) => {
           setStatus({
             kind: 'busy',
-            stage: phase === 'download' ? 'model' : 'transcribe',
-            percent,
+            stage: 'audio',
+            percent: totalSeconds > 0 ? (seconds / totalSeconds) * 100 : 0,
           });
-        },
-      });
+        });
 
-      const next = buildSegments(transcript.chunks);
-      if (next.length === 0) {
+        setStatus({ kind: 'busy', stage: 'model', percent: 0 });
+        const transcript = await transcribe(pcm, {
+          model: pickAsrModel(),
+          durationSeconds: duration,
+          onProgress: ({ phase, percent }) => {
+            setStatus({
+              kind: 'busy',
+              stage: phase === 'download' ? 'model' : 'transcribe',
+              percent,
+            });
+          },
+        });
+
+        const next = buildSegments(transcript.chunks);
+        if (next.length === 0) {
+          setStatus({ kind: 'idle' });
+          setError('generic');
+          return;
+        }
+        setChunks(transcript.chunks);
+        setSegments(next);
+        setSelected(new Set(next.map((segment) => segment.id)));
+        setStatus({ kind: 'editor' });
+      } catch (err) {
         setStatus({ kind: 'idle' });
-        setError('generic');
-        return;
+        setError(err instanceof NoAudioTrackError ? 'audio' : 'generic');
       }
-      setChunks(transcript.chunks);
-      setSegments(next);
-      setSelected(new Set(next.map((segment) => segment.id)));
-      setStatus({ kind: 'editor' });
-    } catch (err) {
-      setStatus({ kind: 'idle' });
-      setError(err instanceof NoAudioTrackError ? 'audio' : 'generic');
-    }
-  }, [duration]);
+    },
+    [duration]
+  );
 
   const accept = useCallback(
     async (file: File) => {
@@ -170,7 +172,7 @@ export function Clipper() {
       });
       void analyze(file);
     },
-    [analyze],
+    [analyze]
   );
 
   const toggle = useCallback((id: string) => {
@@ -185,8 +187,8 @@ export function Clipper() {
   const trim = useCallback((id: string, start: number, end: number) => {
     setSegments((prev) =>
       prev.map((segment) =>
-        segment.id === id ? { ...segment, start, end } : segment,
-      ),
+        segment.id === id ? { ...segment, start, end } : segment
+      )
     );
   }, []);
 
@@ -396,7 +398,7 @@ function DropZone({
         'flex w-full flex-col items-center justify-center rounded-media border-2 border-dashed px-6 py-12 transition-colors md:py-20',
         dragging
           ? 'border-primary bg-blue-soft'
-          : 'border-hairline bg-canvas-soft hover:border-primary/40 hover:bg-blue-soft/60',
+          : 'border-hairline bg-canvas-soft hover:border-primary/40 hover:bg-blue-soft/60'
       )}
     >
       <span className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground">

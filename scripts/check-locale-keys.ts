@@ -21,7 +21,7 @@ async function readMessages(locale: string) {
 }
 
 const settings = JSON.parse(
-  await readFile('project.inlang/settings.json', 'utf8'),
+  await readFile('project.inlang/settings.json', 'utf8')
 ) as ProjectSettings;
 
 // 只校验项目实际在用的语言。已经下线的语言即使文件还在，
@@ -66,11 +66,11 @@ for (const locale of locales) {
 
 if (Object.keys(missing).length || emptyValues.length) {
   console.error(
-    JSON.stringify({ comparedWith: baseLocale, missing, emptyValues }, null, 2),
+    JSON.stringify({ comparedWith: baseLocale, missing, emptyValues }, null, 2)
   );
   process.exit(1);
 }
 
 console.log(
-  `Locale keys OK (${baseKeys.length} keys, locales: ${locales.join(', ')})`,
+  `Locale keys OK (${baseKeys.length} keys, locales: ${locales.join(', ')})`
 );

@@ -63,7 +63,7 @@ function ToolCta({ className }: { className?: string }) {
       className={cn(
         buttonVariants({ size: 'xl' }),
         'h-11 px-6 text-[15px]',
-        className,
+        className
       )}
     >
       {m.page_cta_use_tool()}
@@ -80,7 +80,7 @@ export function Navbar({ scroll = true }: NavbarProps) {
     <header
       className={cn(
         'sticky inset-x-0 top-0 z-40 transition-all duration-300',
-        showBarBg && 'border-b border-hairline',
+        showBarBg && 'border-b border-hairline'
       )}
     >
       {showBarBg ? (

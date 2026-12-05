@@ -208,7 +208,10 @@ function Steps() {
 
         <ol className="mt-10 grid gap-3 md:grid-cols-4 md:gap-4">
           {steps().map((text, index) => (
-            <li key={text} className="rounded-media border border-hairline bg-canvas p-6">
+            <li
+              key={text}
+              className="rounded-media border border-hairline bg-canvas p-6"
+            >
               <span className="flex size-8 items-center justify-center rounded-full bg-primary text-[13px] font-bold text-primary-foreground">
                 {index + 1}
               </span>
