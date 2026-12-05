@@ -86,7 +86,7 @@ function Hero() {
   return (
     <section className="pt-12 pb-14 md:pt-20 md:pb-20">
       <div className={CONTAINER}>
-        <div className="mx-auto max-w-[840px] text-center">
+        <div className="mx-auto max-w-[1000px] text-center">
           <h1 className="text-balance text-[2.5rem] font-bold leading-[1.08] md:text-display-lg">
             {m.home_hero_title()}
           </h1>
@@ -95,7 +95,7 @@ function Hero() {
           </p>
         </div>
 
-        <div id="the-tool" className="mx-auto mt-10 max-w-[660px] md:mt-12">
+        <div id="the-tool" className="mx-auto mt-10 max-w-[760px] md:mt-12">
           <Clipper />
         </div>
 
@@ -142,8 +142,8 @@ function Stats() {
 /** 钴蓝全宽色带：整页唯一的强色块，讲为什么这个工具不用上传。 */
 function WhyBand() {
   return (
-    <section className="bg-primary text-primary-foreground">
-      <div className={cn(CONTAINER, 'py-16 md:py-24')}>
+    <section className="px-2 md:px-9">
+      <div className="mx-auto w-full max-w-[1368px] rounded-[32px] bg-primary px-6 py-16 text-primary-foreground md:rounded-pastel md:px-14 md:py-24">
         <div className="grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-16">
           <h2 className="text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
             {m.home_why_h()}
@@ -170,10 +170,10 @@ function WhyBand() {
 /** 两栏：文案在左，粉彩卡里放真实成片。移动端图在上、字在下。 */
 function Sample() {
   return (
-    <section className={cn(CONTAINER, 'py-16 md:py-24')}>
+    <section className={cn(CONTAINER, 'py-16 md:py-28')}>
       <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
         <div>
-          <h2 className="text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
+          <h2 className="text-[1.75rem] font-bold leading-[1.16] md:text-[2.75rem]">
             {m.home_sample_h()}
           </h2>
           <p className="mt-5 text-[1rem] leading-[1.65] text-muted-foreground md:text-body-lg md:leading-[1.65]">
@@ -201,8 +201,8 @@ function Sample() {
 function Steps() {
   return (
     <section className="bg-mist">
-      <div className={cn(CONTAINER, 'py-16 md:py-24')}>
-        <h2 className="max-w-[760px] text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
+      <div className={cn(CONTAINER, 'py-16 md:py-28')}>
+        <h2 className="max-w-[760px] text-[1.75rem] font-bold leading-[1.16] md:text-[2.75rem]">
           {m.home_steps_h()}
         </h2>
 
@@ -243,8 +243,8 @@ function Steps() {
 /** 谁适合、谁不适合。两张粉彩卡对着放。 */
 function Audience() {
   return (
-    <section className={cn(CONTAINER, 'py-16 md:py-24')}>
-      <h2 className="max-w-[760px] text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
+    <section className={cn(CONTAINER, 'py-16 md:py-28')}>
+      <h2 className="max-w-[760px] text-[1.75rem] font-bold leading-[1.16] md:text-[2.75rem]">
         {m.home_audience_h()}
       </h2>
 
@@ -274,8 +274,8 @@ function Audience() {
 /** 动手前的四件事，四列小卡。 */
 function Checklist() {
   return (
-    <section className={cn(CONTAINER, 'pb-16 md:pb-24')}>
-      <h2 className="max-w-[760px] text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
+    <section className={cn(CONTAINER, 'pb-16 md:pb-28')}>
+      <h2 className="max-w-[760px] text-[1.75rem] font-bold leading-[1.16] md:text-[2.75rem]">
         {m.home_checklist_h()}
       </h2>
 
@@ -296,9 +296,9 @@ function Checklist() {
 /** 炭黑整带：它不做什么。全站最该被看见的诚实声明，所以用最重的底。 */
 function Limits() {
   return (
-    <section className="bg-surface-dark text-white">
-      <div className={cn(CONTAINER, 'py-16 md:py-24')}>
-        <h2 className="max-w-[760px] text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
+    <section className="px-2 md:px-9">
+      <div className="mx-auto w-full max-w-[1368px] rounded-[32px] bg-surface-dark px-6 py-16 text-white md:rounded-pastel md:px-14 md:py-24">
+        <h2 className="max-w-[760px] text-[1.75rem] font-bold leading-[1.16] md:text-[2.75rem]">
           {m.home_limits_h()}
         </h2>
 
@@ -320,8 +320,8 @@ function Limits() {
 /** 常见问题：白底，问题行用 canvas-soft 的圆角行。 */
 function Faq() {
   return (
-    <section className="mx-auto w-full max-w-[880px] px-6 py-16 md:py-24">
-      <h2 className="text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
+    <section className="mx-auto w-full max-w-[880px] px-6 py-16 md:py-28">
+      <h2 className="text-[1.75rem] font-bold leading-[1.16] md:text-[2.75rem]">
         {m.home_faq_h()}
       </h2>
       <div className="mt-10">
@@ -349,8 +349,8 @@ function Faq() {
 /** 收尾：第二条钴蓝色带，把动作收回来。 */
 function FinalCta() {
   return (
-    <section className="bg-primary text-primary-foreground">
-      <div className={cn(CONTAINER, 'py-16 text-center md:py-24')}>
+    <section className="px-2 md:px-9">
+      <div className="mx-auto w-full max-w-[1368px] rounded-[32px] bg-primary px-6 py-16 text-center text-primary-foreground md:rounded-pastel md:px-14 md:py-24">
         <h2 className="mx-auto max-w-[680px] text-[1.75rem] font-bold leading-[1.16] md:text-display-md">
           {m.home_cta_h()}
         </h2>

@@ -118,9 +118,9 @@
     0 24px 83px rgb(0 0 0 / 0.1);
 
   /* DESIGN.md 字号尺度，行高随 token 一起带走 */
-  --text-display-lg: 4.375rem;
+  --text-display-lg: 4rem;
   --text-display-lg--line-height: 1.03;
-  --text-display-md: 3rem;
+  --text-display-md: 3.5rem;
   --text-display-md--line-height: 1.14;
   --text-heading-lg: 2.1875rem;
   --text-heading-lg--line-height: 1.27;
