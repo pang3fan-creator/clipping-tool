@@ -257,7 +257,7 @@ export function Clipper() {
 
   if (gpu === 'missing') {
     return (
-      <div className="mx-auto w-full max-w-xl rounded-3xl bg-mist p-8 text-left">
+      <div className="mx-auto w-full max-w-xl rounded-frame bg-mist p-8 text-left md:p-10">
         <h2 className="text-lg font-bold">{m.gpu_missing_title()}</h2>
         <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
           {m.gpu_missing_body()}
@@ -270,6 +270,7 @@ export function Clipper() {
     <div className="w-full text-left">
       <input
         ref={inputRef}
+        id="clip-file-input"
         type="file"
         accept={ACCEPTED}
         data-testid="video-input"
@@ -284,27 +285,30 @@ export function Clipper() {
       />
 
       {status.kind === 'idle' ? (
-        <div className="mx-auto w-full max-w-xl">
-          <DropZone
-            dragging={dragging}
-            onDragChange={setDragging}
-            onPick={() => inputRef.current?.click()}
-            onFile={(file) => void accept(file)}
-          />
-          <div className="mt-4 flex min-h-9 items-center justify-center">
-            <Button
-              variant="secondary"
-              size="xl"
-              onClick={() => inputRef.current?.click()}
-            >
-              {m.upload_browse()}
-            </Button>
+        <div className="mx-auto w-full">
+          {/* 首页唯一的悬浮卡片：DESIGN.md 的 Elevation 2 只留给它 */}
+          <div className="rounded-frame bg-canvas p-2.5 shadow-floating md:p-3">
+            <DropZone
+              dragging={dragging}
+              onDragChange={setDragging}
+              onPick={() => inputRef.current?.click()}
+              onFile={(file) => void accept(file)}
+            />
+            <div className="flex justify-center px-3 pt-3 pb-1">
+              <Button
+                size="xl"
+                className="h-12 w-full px-8 text-[16px] sm:w-auto sm:min-w-[190px]"
+                onClick={() => inputRef.current?.click()}
+              >
+                {m.upload_browse()}
+              </Button>
+            </div>
           </div>
         </div>
       ) : null}
 
       {status.kind === 'busy' || status.kind === 'rendering' ? (
-        <div className="mx-auto w-full max-w-xl rounded-3xl border border-hairline bg-mist/60 p-6">
+        <div className="mx-auto w-full max-w-xl rounded-frame border border-hairline bg-mist/60 p-6 md:p-8">
           <span className="block truncate text-sm font-semibold">
             {fileName}
           </span>
@@ -389,17 +393,19 @@ function DropZone({
         if (file) onFile(file);
       }}
       className={cn(
-        'flex w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed px-6 py-16 transition-colors',
+        'flex w-full flex-col items-center justify-center rounded-media border-2 border-dashed px-6 py-12 transition-colors md:py-20',
         dragging
           ? 'border-primary bg-blue-soft'
-          : 'border-hairline bg-mist/60 hover:border-primary/40 hover:bg-blue-soft/50',
+          : 'border-hairline bg-canvas-soft hover:border-primary/40 hover:bg-blue-soft/60',
       )}
     >
-      <span className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
-        <IconUpload className="size-5" />
+      <span className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground">
+        <IconUpload className="size-6" />
       </span>
-      <span className="text-lg font-semibold">{m.upload_drop_title()}</span>
-      <span className="text-sm text-muted-foreground">
+      <span className="mt-3 text-[17px] font-semibold">
+        {m.upload_drop_title()}
+      </span>
+      <span className="mt-1 text-[13px] leading-[1.5] text-muted-foreground">
         {m.upload_drop_hint()}
       </span>
     </button>

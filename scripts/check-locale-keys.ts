@@ -10,28 +10,52 @@ const JSON_MESSAGE_KEYS = [
   'pricing_plans_pro_limits',
 ] as const;
 
-async function readMessages(locale: 'en' | 'zh') {
+interface ProjectSettings {
+  baseLocale: string;
+  locales: string[];
+}
+
+async function readMessages(locale: string) {
   const raw = await readFile(`project.inlang/messages/${locale}.json`, 'utf8');
   return JSON.parse(raw) as Record<string, string>;
 }
 
-const en = await readMessages('en');
-const zh = await readMessages('zh');
-const enKeys = Object.keys(en).sort();
-const zhKeys = Object.keys(zh).sort();
+const settings = JSON.parse(
+  await readFile('project.inlang/settings.json', 'utf8'),
+) as ProjectSettings;
 
-const missingInZh = enKeys.filter((key) => !zhKeys.includes(key));
-const missingInEn = zhKeys.filter((key) => !enKeys.includes(key));
-const emptyValues = [...enKeys, ...zhKeys].filter((key, index, keys) => {
-  if (keys.indexOf(key) !== index) return false;
-  return en[key] === '' || zh[key] === '';
-});
+// 只校验项目实际在用的语言。已经下线的语言即使文件还在，
+// 也不该把 key 对齐卡住。
+const baseLocale = settings.baseLocale;
+const locales = settings.locales;
 
-for (const key of JSON_MESSAGE_KEYS) {
-  for (const [locale, messages] of [
-    ['en', en],
-    ['zh', zh],
-  ] as const) {
+const base = await readMessages(baseLocale);
+const baseKeys = Object.keys(base).sort();
+
+const missing: Record<string, string[]> = {};
+const emptyValues: string[] = [];
+
+for (const locale of locales) {
+  const messages = await readMessages(locale);
+
+  if (locale !== baseLocale) {
+    const keys = Object.keys(messages).sort();
+    const diff = [
+      ...baseKeys
+        .filter((key) => !keys.includes(key))
+        .map((key) => `missing:${key}`),
+      ...keys
+        .filter((key) => !baseKeys.includes(key))
+        .map((key) => `extra:${key}`),
+    ];
+    if (diff.length) missing[locale] = diff;
+  }
+
+  for (const [key, value] of Object.entries(messages)) {
+    if (value === '') emptyValues.push(`${locale}.${key}`);
+  }
+
+  for (const key of JSON_MESSAGE_KEYS) {
     try {
       JSON.parse(messages[key] ?? '');
     } catch {
@@ -40,11 +64,13 @@ for (const key of JSON_MESSAGE_KEYS) {
   }
 }
 
-if (missingInZh.length || missingInEn.length || emptyValues.length) {
+if (Object.keys(missing).length || emptyValues.length) {
   console.error(
-    JSON.stringify({ missingInZh, missingInEn, emptyValues }, null, 2)
+    JSON.stringify({ comparedWith: baseLocale, missing, emptyValues }, null, 2),
   );
   process.exit(1);
 }
 
-console.log(`Locale keys OK (${enKeys.length} keys)`);
+console.log(
+  `Locale keys OK (${baseKeys.length} keys, locales: ${locales.join(', ')})`,
+);

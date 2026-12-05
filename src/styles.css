@@ -52,6 +52,9 @@
   --border-width: 1px;
   /* DESIGN.md 用到、shadcn 默认没有的颜色 */
   --color-ink: #292a2e;
+  /* canvas / canvas-soft 是 DESIGN.md 给白纸和浅灰底的命名 */
+  --color-canvas: var(--background);
+  --color-canvas-soft: #f0f1f2;
   --color-mist: #f0f1f2;
   --color-hairline: #e4e2e7;
   --color-blue-soft: #e9f2fe;
@@ -98,6 +101,35 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  /*
+   * DESIGN.md 的圆角尺度（以 token 表为准）：
+   * md 24 媒体帧 / lg 44 大块与色带容器 / xl 72 粉彩特色卡。
+   * 上面那组 shadcn 圆角不要动，组件依赖它。
+   */
+  --radius-media: 24px;
+  --radius-frame: 44px;
+  --radius-pastel: 72px;
+
+  /* DESIGN.md Elevation：1 静置胶囊 / 2 悬浮卡片 */
+  --shadow-resting: 0 4px 6.4px rgb(0 0 0 / 0.03);
+  --shadow-floating:
+    0 2px 6px rgb(0 0 0 / 0.04), 0 5px 18px rgb(0 0 0 / 0.06),
+    0 24px 83px rgb(0 0 0 / 0.1);
+
+  /* DESIGN.md 字号尺度，行高随 token 一起带走 */
+  --text-display-lg: 4.375rem;
+  --text-display-lg--line-height: 1.03;
+  --text-display-md: 3rem;
+  --text-display-md--line-height: 1.14;
+  --text-heading-lg: 2.1875rem;
+  --text-heading-lg--line-height: 1.27;
+  --text-heading-md: 1.6875rem;
+  --text-heading-md--line-height: 1.33;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.65;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.5;
 }
 
 @layer base {
