@@ -1,10 +1,14 @@
 name: Deploy to Cloudflare Workers
 
+# 只在 GitHub 上手动触发（Actions 页面点 Run workflow），不挂在 push 上。
+# 线上发布走本地 `pnpm run deploy`，即 scripts/deploy.mjs：它先把 26MB 的 ort
+# wasm 传到 R2、再从构建产物里删掉，绕过那一步会被 Workers 单文件 25MiB 上限拒掉。
+# 这个 workflow 的部署步骤用的是裸 `cf deploy --prebuilt`，没有那步处理，所以
+# 自动部署在这个仓库跑不通。
+# 要手动跑通它，还得先把 VITE_* 那批 GitHub secrets 补齐，否则会卡在 Unit tests
+# （src/env/client.ts 的环境变量校验）。
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 # Ensure only one deployment runs at a time
 concurrency:
