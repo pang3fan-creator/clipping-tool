@@ -1106,5 +1106,14 @@
   "home_crop_caption": "The white window is what survives: it always sits in the middle, so a subject that drifts to one side gets cropped.",
   "img_source_frame_alt": "A 16:9 podcast recording with the middle 9:16 area outlined in white",
   "img_crop_frame_alt": "The same frame cut down to 9:16, with the subject pushed to the left edge",
-  "link_try_it": "Try it with your own video"
+  "link_try_it": "Try it with your own video",
+  "anchor_ai_clipping_tools": "AI clipping tools",
+  "anchor_cloud_clipping_tools": "cloud clipping tools",
+  "anchor_free_trial_with_watermark": "free trial with a watermark",
+  "anchor_no_account": "no account",
+  "anchor_no_watermark": "no watermark",
+  "anchor_speech_model": "the speech model",
+  "anchor_this_tool": "This tool",
+  "anchor_whisper": "Whisper",
+  "home_steps_more": "See how it works, step by step"
 }

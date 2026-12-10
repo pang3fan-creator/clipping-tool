@@ -7,6 +7,7 @@ import {
   Section,
 } from '@/components/marketing/page-shell';
 import { faqItems } from '@/components/marketing/faq';
+import { KeywordLink } from '@/components/marketing/keyword-link';
 import { seo } from '@/lib/seo';
 import { m } from '@/locale/paraglide/messages';
 
@@ -35,7 +36,13 @@ function Page() {
       </Section>
 
       <Section title={m.page_how_s2_h()}>
-        <p>{m.page_how_s2_p()}</p>
+        <p>
+          <KeywordLink
+            text={m.page_how_s2_p()}
+            phrase={m.anchor_speech_model()}
+            to="/ai-clipping-tool"
+          />
+        </p>
       </Section>
 
       <Section title={m.page_how_s3_h()}>
@@ -88,7 +95,13 @@ function Page() {
       </Section>
 
       <Callout title={m.page_how_privacy_h()}>
-        <p>{m.page_how_privacy_p()}</p>
+        <p>
+          <KeywordLink
+            text={m.page_how_privacy_p()}
+            phrase={m.anchor_no_account()}
+            to="/free-clipping-tool"
+          />
+        </p>
       </Callout>
 
       <Section title={m.page_how_req_h()}>

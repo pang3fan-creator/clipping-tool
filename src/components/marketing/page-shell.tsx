@@ -12,7 +12,7 @@ export interface RelatedPage {
 
 interface PageShellProps {
   title: string;
-  lead: string;
+  lead: ReactNode;
   children: ReactNode;
   related: RelatedPage[];
 }

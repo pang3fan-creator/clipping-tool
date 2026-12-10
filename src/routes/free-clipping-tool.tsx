@@ -8,6 +8,7 @@ import {
   Section,
 } from '@/components/marketing/page-shell';
 import { faqItems } from '@/components/marketing/faq';
+import { KeywordLink } from '@/components/marketing/keyword-link';
 import { Clipper } from '@/components/tool/clipper';
 import { seo } from '@/lib/seo';
 import { m } from '@/locale/paraglide/messages';
@@ -37,7 +38,13 @@ function Page() {
       </Band>
 
       <Section title={m.page_free_s1_h()}>
-        <p>{m.page_free_s1_p()}</p>
+        <p>
+          <KeywordLink
+            text={m.page_free_s1_p()}
+            phrase={m.anchor_this_tool()}
+            to="/"
+          />
+        </p>
       </Section>
 
       <Section title={m.free_cost_h()}>

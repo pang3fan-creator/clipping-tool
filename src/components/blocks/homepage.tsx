@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import { Link } from '@tanstack/react-router';
 import {
   IconArrowRight,
   IconCheck,
@@ -12,6 +14,7 @@ import {
 } from '@tabler/icons-react';
 import { Clipper } from '@/components/tool/clipper';
 import { FaqList, faqItems } from '@/components/marketing/faq';
+import { KeywordLink } from '@/components/marketing/keyword-link';
 import { m } from '@/locale/paraglide/messages';
 import { cn } from '@/lib/utils';
 
@@ -41,19 +44,37 @@ function openFilePicker() {
  * DESIGN.md 的 text-link-arrow：钴蓝文字 + 尾巴箭头。
  * 页面里重复主 CTA 用它，不加按钮，免得每一屏都在喊。
  */
+const TEXT_LINK =
+  'group inline-flex min-h-11 items-center gap-1.5 text-[16px] font-bold text-primary transition-colors hover:text-primary/75';
+
 function TryLink({ className }: { className?: string }) {
   return (
     <button
       type="button"
       onClick={openFilePicker}
-      className={cn(
-        'group inline-flex min-h-11 items-center gap-1.5 text-[16px] font-bold text-primary transition-colors hover:text-primary/75',
-        className
-      )}
+      className={cn(TEXT_LINK, className)}
     >
       {m.link_try_it()}
       <IconArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
     </button>
+  );
+}
+
+/** 同一种文字链，但去另一个页面。首页只放一条，免得每一屏都在往外指。 */
+function ArrowLink({
+  to,
+  children,
+  className,
+}: {
+  to: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link to={to} className={cn(TEXT_LINK, className)}>
+      {children}
+      <IconArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+    </Link>
   );
 }
 
@@ -176,7 +197,12 @@ function WhyBand() {
           </div>
           <div>
             <p className="text-[1.0625rem] leading-[1.65] text-primary-foreground/85 md:text-[1.25rem] md:leading-[1.6]">
-              {m.home_why_p()}
+              <KeywordLink
+                text={m.home_why_p()}
+                phrase={m.anchor_cloud_clipping_tools()}
+                to="/alternatives"
+                inverted
+              />
             </p>
             <button
               type="button"
@@ -243,7 +269,11 @@ function Steps() {
                 {index + 1}
               </span>
               <p className="mt-5 text-[15px] leading-[1.6] text-muted-foreground md:text-[16px]">
-                {text}
+                <KeywordLink
+                  text={text}
+                  phrase={m.anchor_whisper()}
+                  to="/ai-clipping-tool"
+                />
               </p>
             </li>
           ))}
@@ -262,6 +292,10 @@ function Steps() {
             {m.home_editor_caption()}
           </figcaption>
         </figure>
+
+        <ArrowLink to="/how-it-works" className="mt-6">
+          {m.home_steps_more()}
+        </ArrowLink>
       </div>
     </section>
   );
@@ -397,7 +431,15 @@ function Faq() {
       <div className="mt-10">
         <FaqList
           items={faqItems([
-            [m.home_faq_q1(), m.home_faq_a1()],
+            [
+              m.home_faq_q1(),
+              <KeywordLink
+                key="faq-no-watermark"
+                text={m.home_faq_a1()}
+                phrase={m.anchor_no_watermark()}
+                to="/free-clipping-tool"
+              />,
+            ],
             [m.home_faq_q2(), m.home_faq_a2()],
             [m.home_faq_q3(), m.home_faq_a3()],
             [m.home_faq_q4(), m.home_faq_a4()],

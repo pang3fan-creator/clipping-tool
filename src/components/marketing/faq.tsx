@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import { IconPlus } from '@tabler/icons-react';
 
 export interface FaqItem {
   question: string;
-  answer: string;
+  answer: ReactNode;
 }
 
 /**
@@ -30,6 +31,6 @@ export function FaqList({ items }: { items: FaqItem[] }) {
   );
 }
 
-export function faqItems(entries: [string, string][]): FaqItem[] {
+export function faqItems(entries: [string, ReactNode][]): FaqItem[] {
   return entries.map(([question, answer]) => ({ question, answer }));
 }

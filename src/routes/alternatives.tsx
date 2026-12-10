@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import {
   FaqSection,
   PageShell,
@@ -78,7 +78,14 @@ function Page() {
   ];
 
   const toolCell = (row: Row) =>
-    row.href ? (
+    row.ours ? (
+      <Link
+        to="/"
+        className="underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+      >
+        {row.tool}
+      </Link>
+    ) : row.href ? (
       <a
         href={row.href}
         target="_blank"

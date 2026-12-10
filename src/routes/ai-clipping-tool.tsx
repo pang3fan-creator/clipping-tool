@@ -8,6 +8,7 @@ import {
   Section,
 } from '@/components/marketing/page-shell';
 import { faqItems } from '@/components/marketing/faq';
+import { KeywordLink } from '@/components/marketing/keyword-link';
 import { Clipper } from '@/components/tool/clipper';
 import { seo } from '@/lib/seo';
 import { m } from '@/locale/paraglide/messages';
@@ -25,7 +26,13 @@ function Page() {
   return (
     <PageShell
       title={m.page_ai_h1()}
-      lead={m.page_ai_lead()}
+      lead={
+        <KeywordLink
+          text={m.page_ai_lead()}
+          phrase={m.anchor_ai_clipping_tools()}
+          to="/alternatives"
+        />
+      }
       related={[
         { title: m.nav_free_clipping_tool(), href: '/free-clipping-tool' },
         { title: m.nav_alternatives(), href: '/alternatives' },
@@ -65,7 +72,13 @@ function Page() {
       />
 
       <Section title={m.page_ai_s3_h()}>
-        <p>{m.page_ai_s3_p()}</p>
+        <p>
+          <KeywordLink
+            text={m.page_ai_s3_p()}
+            phrase={m.anchor_free_trial_with_watermark()}
+            to="/free-clipping-tool"
+          />
+        </p>
       </Section>
 
       <Section title={m.ai_publish_h()}>
