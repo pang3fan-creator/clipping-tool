@@ -259,7 +259,7 @@ export function Clipper() {
 
   if (gpu === 'missing') {
     return (
-      <div className="mx-auto w-full max-w-xl rounded-frame bg-mist p-8 text-left md:p-10">
+      <div className="mx-auto w-full max-w-xl rounded-frame border border-hairline bg-canvas p-8 text-left md:p-10">
         <h2 className="text-lg font-bold">{m.gpu_missing_title()}</h2>
         <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
           {m.gpu_missing_body()}

@@ -86,7 +86,7 @@ const limits = () => [
 
 export function HomePage() {
   return (
-    <main className="flex w-full flex-col">
+    <div className="flex w-full flex-col">
       <Hero />
       <Stats />
       <WhyBand />
@@ -97,7 +97,7 @@ export function HomePage() {
       <Limits />
       <Faq />
       <FinalCta />
-    </main>
+    </div>
   );
 }
 

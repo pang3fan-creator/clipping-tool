@@ -1,6 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { PageShell, Section } from '@/components/marketing/page-shell';
-import { FaqList, faqItems } from '@/components/marketing/faq';
+import {
+  FaqSection,
+  PageShell,
+  Pair,
+  Section,
+} from '@/components/marketing/page-shell';
+import { faqItems } from '@/components/marketing/faq';
 import { cn } from '@/lib/utils';
 import { seo } from '@/lib/seo';
 import { m } from '@/locale/paraglide/messages';
@@ -96,17 +101,17 @@ function Page() {
         { title: m.nav_how_it_works(), href: '/how-it-works' },
       ]}
     >
-      <div>
+      <div className="rounded-frame border border-hairline px-5 py-4 md:px-8 md:py-6">
         {/* 桌面端用表格 */}
-        <table className="hidden w-full border-collapse text-left text-sm md:table">
+        <table className="hidden w-full border-collapse text-left md:table">
           <thead>
             <tr className="border-b border-hairline">
               {headers.map((header, index) => (
                 <th
                   key={header}
                   className={cn(
-                    'py-3 pr-4 text-xs font-bold uppercase tracking-[0.06em] text-muted-foreground',
-                    index > 0 && 'pl-2'
+                    'pb-3 text-[12px] font-bold uppercase leading-[1.45] text-muted-foreground',
+                    index > 0 ? 'pl-3' : 'pr-4'
                   )}
                 >
                   {header}
@@ -119,16 +124,20 @@ function Page() {
               <tr
                 key={row.tool}
                 className={cn(
-                  'border-b border-hairline align-top',
-                  row.ours && 'bg-blue-soft/50'
+                  'border-b border-hairline align-top last:border-0',
+                  row.ours && 'bg-blue-soft/60'
                 )}
               >
-                <td className="py-3 pr-4 font-semibold">{toolCell(row)}</td>
-                <td className="py-3 pl-2 text-muted-foreground">{row.where}</td>
-                <td className="py-3 pl-2 text-muted-foreground">
+                <td className="py-4 pr-4 font-semibold">{toolCell(row)}</td>
+                <td className="py-4 pl-3 text-[15px] text-muted-foreground">
+                  {row.where}
+                </td>
+                <td className="py-4 pl-3 text-[15px] text-muted-foreground">
                   {row.upload}
                 </td>
-                <td className="py-3 pl-2 text-muted-foreground">{row.best}</td>
+                <td className="py-4 pl-3 text-[15px] text-muted-foreground">
+                  {row.best}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -140,31 +149,33 @@ function Page() {
             <li
               key={row.tool}
               className={cn(
-                'rounded-2xl border border-hairline p-4',
-                row.ours && 'border-primary/40 bg-blue-soft/50'
+                'rounded-media border border-hairline p-4',
+                row.ours && 'border-primary/40 bg-blue-soft/60'
               )}
             >
               <p className="font-semibold">{toolCell(row)}</p>
-              <dl className="mt-2 space-y-1 text-sm">
+              <dl className="mt-3 space-y-1.5 text-[14px]">
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground">
                     {m.page_alt_table_runs()}
                   </dt>
-                  <dd>{row.where}</dd>
+                  <dd className="text-right font-medium">{row.where}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground">
                     {m.page_alt_table_upload()}
                   </dt>
-                  <dd>{row.upload}</dd>
+                  <dd className="text-right font-medium">{row.upload}</dd>
                 </div>
               </dl>
-              <p className="mt-2 text-sm text-muted-foreground">{row.best}</p>
+              <p className="mt-3 text-[14px] leading-[1.6] text-muted-foreground">
+                {row.best}
+              </p>
             </li>
           ))}
         </ul>
 
-        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-5 text-[13px] leading-[1.6] text-muted-foreground">
           {m.page_alt_note()}
         </p>
       </div>
@@ -195,30 +206,25 @@ function Page() {
         <p>{m.alt_agree_p2()}</p>
       </Section>
 
-      <Section title={m.alt_when_cloud_h()}>
-        <p>{m.alt_when_cloud_p()}</p>
-      </Section>
+      <Pair
+        yesTitle={m.alt_when_local_h()}
+        noTitle={m.alt_when_cloud_h()}
+        yes={<p>{m.alt_when_local_p()}</p>}
+        no={<p>{m.alt_when_cloud_p()}</p>}
+      />
 
-      <Section title={m.alt_when_local_h()}>
-        <p>{m.alt_when_local_p()}</p>
-      </Section>
-
-      <section>
-        <h2 className="text-2xl font-bold tracking-tight">{m.alt_faq_h()}</h2>
-        <div className="mt-5">
-          <FaqList
-            items={faqItems([
-              [m.alt_faq_q1(), m.alt_faq_a1()],
-              [m.alt_faq_q2(), m.alt_faq_a2()],
-              [m.alt_faq_q3(), m.alt_faq_a3()],
-              [m.alt_faq_q4(), m.alt_faq_a4()],
-              [m.alt_faq_q5(), m.alt_faq_a5()],
-              [m.alt_faq_q6(), m.alt_faq_a6()],
-              [m.alt_faq_q7(), m.alt_faq_a7()],
-            ])}
-          />
-        </div>
-      </section>
+      <FaqSection
+        title={m.alt_faq_h()}
+        items={faqItems([
+          [m.alt_faq_q1(), m.alt_faq_a1()],
+          [m.alt_faq_q2(), m.alt_faq_a2()],
+          [m.alt_faq_q3(), m.alt_faq_a3()],
+          [m.alt_faq_q4(), m.alt_faq_a4()],
+          [m.alt_faq_q5(), m.alt_faq_a5()],
+          [m.alt_faq_q6(), m.alt_faq_a6()],
+          [m.alt_faq_q7(), m.alt_faq_a7()],
+        ])}
+      />
     </PageShell>
   );
 }

@@ -15,7 +15,7 @@ export const Route = createFileRoute('/sitemap.xml')({
         const base = getBaseUrl().replace(/\/$/, '');
         // 只放我们真正想被收录的页面。模板自带的示例页（about/ai/changelog/
         // roadmap/contact/waitlist/blog）没有任何站内入口，放进来只会浪费抓取。
-        const CONTENT_UPDATED = '2026-12-04';
+        const CONTENT_UPDATED = '2026-12-10';
         const staticUrls: {
           path: string;
           changefreq?: string;

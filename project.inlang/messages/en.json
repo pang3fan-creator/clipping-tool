@@ -838,7 +838,7 @@
   "page_free_s1_h": "Why it is actually free",
   "page_free_s1_p": "Cloud clipping tools rent GPU time for every minute of video you send them, and that cost is why they meter you. This tool uses the GPU you already own, so the marginal cost of one more clip is zero.",
   "page_free_s2_h": "No watermark, ever",
-  "page_free_s2_p": "Exports are plain 1080×1920 MP4 files with AAC audio. There is no logo, no corner badge and no end card added to your video.",
+  "page_free_s2_p": "Exports are a plain H.264 MP4 at 1080×1920 and 30 frames per second, with AAC audio. There is no logo in the corner, no badge and no end card added to your video, and nothing is re-encoded on the way out.",
   "page_free_s3_h": "No sign-up, no queue",
   "page_free_s3_p": "There is no account system, so there is nothing to sign into and nothing to wait behind. Open the page, drop a file, export.",
   "meta_alternatives_title": "Best AI Clipping Tool — Compared Honestly | ClippingTool",
